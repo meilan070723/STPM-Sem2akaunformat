@@ -1,0 +1,4035 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>Latihan Hafalan Format Perakaunan STPM Semester 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --secondary-container: #e5efe9;
+      --tertiary: #8a6a35;
+      --tertiary-container: #f3ead8;
+      --error: #9b2c2c;
+      --error-container: #f9e6e6;
+      --on-error: #f7f4ec;
+
+      /* Semantic & computed tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+      --title-brass: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+      --primary-hover: color-mix(in srgb, var(--primary) 82%, var(--on-surface));
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape (Charter squared corners) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --title-border: 3px solid var(--outline);
+      --total-rule: 2px solid var(--on-surface);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* 1. Navy Title Band (Charter Treatment #1 & #2) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      border-bottom: var(--title-border);
+    }
+
+    .title-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+    }
+
+    .title-copy {
+      max-width: 68ch;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--title-brass);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .title-rule {
+      width: 4.5rem;
+      height: 1px;
+      background-color: var(--title-brass);
+      margin-bottom: var(--space-sm);
+    }
+
+    .title-band .lede {
+      color: var(--title-lede);
+      margin: 0;
+      font-size: var(--body-size);
+    }
+
+    .title-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* 2. Statement Figure Cards Row (Charter Treatment #3 & #4) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-delta {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+    .figure-delta.is-positive { color: var(--secondary); }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.is-complete {
+      background-color: var(--secondary);
+    }
+
+    /* Mode Switcher inside Figure Card */
+    .mode-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .seg-group {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+    }
+
+    .toggle-btn {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: 2px var(--space-sm);
+      min-height: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--rounded);
+    }
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* 3. Asymmetric Two-Column Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Left Navigation Rail */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .nav-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+    }
+
+    .panel-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .chapter-group {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .chapter-group:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .chapter-header {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px;
+    }
+
+    .chapter-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .chapter-pct {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+    .chapter-pct.is-complete {
+      color: var(--secondary);
+    }
+
+    .format-sublist {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: var(--space-xs);
+    }
+
+    .format-btn {
+      width: 100%;
+      border: 0;
+      border-left: 2px solid transparent;
+      background: transparent;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .format-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .format-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left-color: var(--outline);
+      font-weight: 600;
+    }
+
+    .format-mini-stat {
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .format-btn.is-active .format-mini-stat {
+      color: var(--primary);
+    }
+
+    /* Examiner Note Card */
+    .examiner-card {
+      background: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .examiner-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Main Drill Sheet */
+    .drill-sheet {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .sheet-header {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .sheet-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .sheet-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .tag-stamp {
+      display: inline-block;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      padding: 2px var(--space-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: var(--rounded);
+    }
+
+    .sheet-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .sheet-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons (Charter: 2px corners, navy primary, outline secondary) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+
+    .btn-subtle {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-subtle:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-container);
+    }
+
+    /* Banner Feedback */
+    .feedback-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-left: 3px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .feedback-banner.is-success {
+      background: var(--secondary-container);
+      border-left-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .feedback-banner.is-warning {
+      background: var(--tertiary-container);
+      border-left-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    /* Accounting Format Blocks */
+    .ledger-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .ledger-block {
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .block-head {
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .block-head h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .block-subtitle {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Statement Table (Penyata) */
+    .statement-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    table.ledger-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: var(--hairline);
+    }
+
+    table.ledger-table thead th.col-num,
+    table.ledger-table td.col-num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      width: 120px;
+    }
+
+    table.ledger-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    table.ledger-table tbody tr.is-section-row td {
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    table.ledger-table tbody tr.is-total-row td {
+      font-weight: 600;
+      border-top: var(--brass-rule);
+      border-bottom: 3px double var(--on-surface);
+      background: var(--surface-container-low);
+    }
+
+    /* T-Account Layout */
+    .t-account-wrap {
+      border: var(--hairline);
+      background: var(--surface-container-low);
+    }
+
+    .t-account-banner {
+      background: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      text-align: center;
+      border-bottom: var(--brass-rule);
+    }
+
+    .t-account-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    @container (max-width: 620px) {
+      .t-account-grid {
+        grid-template-columns: 1fr;
+      }
+      .t-side-debit {
+        border-right: 0 !important;
+        border-bottom: var(--brass-rule);
+      }
+    }
+
+    .t-side {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .t-side-debit {
+      border-right: var(--brass-rule);
+    }
+
+    .t-side-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: var(--hairline);
+    }
+
+    .t-entry-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .t-entry-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .t-entry-row:last-child {
+      border-bottom: 0;
+    }
+
+    .t-entry-amt {
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      padding-top: 10px;
+      white-space: nowrap;
+    }
+
+    /* Formula Cards Grid */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .formula-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .formula-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .formula-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Inline Blank Control */
+    .blank-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .blank-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .blank-input-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .drill-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 40px;
+      padding: 6px 10px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .drill-input.size-sm {
+      max-width: 120px;
+    }
+    .drill-input.size-md {
+      max-width: 280px;
+    }
+
+    .drill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .drill-input.is-correct {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .drill-input.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .drill-input.is-revealed {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+      font-style: italic;
+    }
+
+    .hint-btn {
+      flex: 0 0 auto;
+      min-width: 38px;
+      min-height: 40px;
+      padding: 0 8px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .hint-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .blank-status {
+      font-size: 0.78rem;
+      line-height: 1.4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .blank-status.is-correct { color: var(--secondary); font-weight: 500; }
+    .blank-status.is-wrong { color: var(--error); font-weight: 500; }
+    .blank-status.is-revealed { color: var(--tertiary); font-weight: 500; }
+
+    .reveal-inline-btn {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .hint-box {
+      background: var(--tertiary-container);
+      border-left: 2px solid var(--outline);
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+    }
+
+    .scaffold-text {
+      display: inline-block;
+      padding: 4px 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      border-left: 2px solid var(--outline-variant);
+    }
+
+    .inline-row-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .inline-prefix {
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding-bottom: 8px;
+      white-space: nowrap;
+    }
+
+    /* Footer Pagination & Mastery Summary */
+    .sheet-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .mastery-overview {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .mastery-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .mastery-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    .mastery-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .source-footer {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive Breakpoint */
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .page-shell {
+        padding: var(--space-sm);
+      }
+      .drill-sheet {
+        padding: var(--space-md);
+      }
+      .btn {
+        width: 100%;
+      }
+      .sheet-actions {
+        width: 100%;
+      }
+      table.ledger-table thead th,
+      table.ledger-table tbody td {
+        padding: var(--space-xs) var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-inner">
+      <div class="title-copy">
+        <p class="kicker">STPM Perakaunan 948/2 · Semester 2</p>
+        <h1>Latihan Hafalan Format Perakaunan</h1>
+        <div class="title-rule" aria-hidden="true"></div>
+        <p class="lede">
+          Uji dan kukuhkan hafalan kesemua format penyata, akaun bentuk T, catatan jurnal, dan rumus analisis kewangan Semester 2 dengan semakan automatik serta-merta, petunjuk pintar, dan penjejakan peratus penguasaan.
+        </p>
+      </div>
+      <div class="title-actions">
+        <button type="button" class="btn btn-secondary" style="border-color: var(--title-brass); color: var(--on-primary);" onclick="exportMasteryCsv()">
+          Eksport Laporan (.csv)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Statement Figure Cards -->
+    <section class="kpi-grid" aria-label="Ringkasan Prestasi Latihan">
+      <div class="figure-card">
+        <span class="figure-label">Penguasaan Keseluruhan</span>
+        <div class="figure-value" id="kpi-overall-pct">0%</div>
+        <div class="figure-delta" id="kpi-overall-detail">0 / 0 tempat kosong tepat</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="kpi-overall-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <span class="figure-label" id="kpi-chapter-label">Bab Semasa</span>
+        <div class="figure-value" id="kpi-chapter-pct">0%</div>
+        <div class="figure-delta" id="kpi-chapter-detail">0 / 0 tempat kosong tepat</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="kpi-chapter-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <span class="figure-label">Format Semasa</span>
+        <div class="figure-value" id="kpi-format-pct">0%</div>
+        <div class="figure-delta" id="kpi-format-detail">0 / 0 tempat kosong tepat</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="kpi-format-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <span class="figure-label">Tetapan Hafalan</span>
+        <div class="mode-controls">
+          <div class="seg-group" role="group" aria-label="Pilih tahap kesukaran">
+            <button type="button" class="seg-btn is-active" id="btn-level-1" onclick="setDifficulty('tahap1')">Tahap 1: Asas</button>
+            <button type="button" class="seg-btn" id="btn-level-2" onclick="setDifficulty('tahap2')">Tahap 2: Penuh</button>
+          </div>
+          <div class="toggle-row">
+            <span>Auto-semak semasa keluar petak</span>
+            <button type="button" class="toggle-btn" id="btn-autocheck" aria-pressed="true" onclick="toggleAutoCheck()">Aktif</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace: Sidebar + Ledger Canvas -->
+    <div class="workspace-grid">
+      <aside class="sidebar" aria-label="Navigasi Bab dan Format">
+        <div class="nav-panel">
+          <h2 class="panel-title">Sukatan Semester 2 (5 Bab)</h2>
+          <div class="chapter-list" id="chapter-nav"></div>
+        </div>
+
+        <div class="examiner-card">
+          <h2 class="panel-title" style="border-bottom-color: var(--outline);">Catatan Pemeriksa MPM</h2>
+          <p id="examiner-note-text">Pilih mana-mana format untuk melihat peringatan penting peperiksaan STPM.</p>
+        </div>
+
+        <div class="nav-panel">
+          <h2 class="panel-title">Pengurusan Kemajuan</h2>
+          <p style="font-size: 0.8125rem; color: var(--on-surface-variant); margin: 0 0 var(--space-sm);">
+            Jawapan anda disimpan secara automatik. Gunakan butang di bawah untuk memulakan semula semua latihan.
+          </p>
+          <button type="button" class="btn btn-danger-outline" style="width: 100%;" id="btn-reset-all" onclick="resetAllProgress(this)">
+            Reset Semua Kemajuan
+          </button>
+        </div>
+      </aside>
+
+      <section class="drill-sheet" aria-label="Lembaran Latihan Format">
+        <div class="sheet-header">
+          <div class="sheet-title-group">
+            <div class="sheet-kicker-row">
+              <span class="tag-stamp" id="sheet-chapter-tag">Bab 1</span>
+              <span class="block-subtitle" id="sheet-ref-text">Rujukan Sukatan</span>
+            </div>
+            <h2 class="sheet-title" id="sheet-title">Tajuk Format</h2>
+            <p class="sheet-desc" id="sheet-desc">Penerangan format.</p>
+          </div>
+
+          <div class="sheet-actions">
+            <button type="button" class="btn btn-primary" onclick="checkCurrentFormat()">Semak Semua</button>
+            <button type="button" class="btn btn-secondary" onclick="revealCurrentFormat()">Tunjuk Jawapan</button>
+            <button type="button" class="btn btn-subtle" id="btn-reset-format" onclick="resetCurrentFormat(this)">Reset Format</button>
+          </div>
+        </div>
+
+        <div id="sheet-banner" class="feedback-banner">
+          <span id="sheet-banner-text">Isi tempat kosong di bawah dan tekan <strong>Enter</strong> untuk semakan pantas serta-merta.</span>
+          <span style="font-size: 0.8125rem; font-weight: 600;" id="sheet-banner-score">0 / 0 Betul</span>
+        </div>
+
+        <div class="ledger-blocks" id="ledger-canvas"></div>
+
+        <div class="sheet-footer">
+          <button type="button" class="btn btn-secondary" id="btn-prev-format" onclick="stepFormat(-1)">← Format Sebelumnya</button>
+          <span class="block-subtitle" id="format-counter-label">Format 1 daripada 15</span>
+          <button type="button" class="btn btn-primary" id="btn-next-format" onclick="stepFormat(1)">Format Seterusnya →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Overall Mastery Breakdown -->
+    <section class="mastery-overview" aria-label="Pecahan Penguasaan Mengikut Bab">
+      <div class="block-head" style="border-top: 0; padding-top: 0;">
+        <h3>Pecahan Penguasaan Mengikut Bab</h3>
+        <span class="block-subtitle">Peratus penguasaan dikira berdasarkan jawapan tepat tanpa pendedahan automatik</span>
+      </div>
+      <div class="mastery-bars" id="mastery-bars"></div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Sumber: Sukatan Pelajaran STPM Perakaunan (948) Terkini, Lembaran Formula Perakaunan Sem 2, serta Laporan Peperiksaan &amp; Skema STPM 2013–2026 (MPM).</span>
+      <span>Tip papan kekunci: Tekan <strong>Enter</strong> di dalam petak untuk semak &amp; lompat ke petak berikutnya.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const CHAPTERS = [
+      { id: `bab1`, title: `Bab 1: Perkongsian` },
+      { id: `bab2`, title: `Bab 2: Rekod Tidak Lengkap` },
+      { id: `bab3`, title: `Bab 3: Syarikat Berhad` },
+      { id: `bab4`, title: `Bab 4: Koperasi` },
+      { id: `bab5`, title: `Bab 5: Analisis Kewangan` }
+    ];
+
+    const FORMATS = [
+      /* ================= BAB 1: PERKONGSIAN ================= */
+      {
+        id: `p1_ppur`,
+        chapterId: `bab1`,
+        chapterTag: `Bab 1 · Perkongsian`,
+        shortTitle: `Penyata Pengasingan Untung Rugi`,
+        title: `Penyata Pengasingan Untung Rugi & Formula Faedah`,
+        reference: `Akta Perkongsian 1961 · Kaedah Modal Tetap & Berubah`,
+        description: `Lengkapkan struktur Penyata Pengasingan Untung Rugi serta rumus asas pengiraan faedah pekongsi.`,
+        examinerNote: `Laporan MPM 2020 & 2024: Apabila kaedah modal berubah digunakan, agihan untung mesti direkodkan sebagai "Modal [Nama Pekongsi]", bukannya "Kongsi Untung" atau "Akaun Semasa". Faedah atas pinjaman pekongsi (8% setahun jika tiada kadar dinyatakan) masuk ke PPK sebagai belanja, BUKAN dalam Penyata Pengasingan Untung Rugi.`,
+        blocks: [
+          {
+            type: `statement`,
+            title: `Penyata Pengasingan Untung Rugi bagi tahun berakhir ...`,
+            subtitle: `Susunan pengasingan untung bersih kepada rakan kongsi`,
+            columns: [`Butiran`, `RM`, `RM`],
+            rows: [
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `p1_ub`,
+                  label: `Titik mula penyata (dari PPK)`,
+                  answer: `Untung Bersih`,
+                  accept: [`untung bersih`, `untung bersih (dari ppk)`, `pendapatan bersih`],
+                  hint: `U... B... — angka untung yang dipindahkan daripada Penyata Pendapatan Komprehensif.`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XX`
+              },
+              {
+                labelType: `inline_sign`,
+                signBlank: {
+                  id: `p1_s1`,
+                  label: `Operasi`,
+                  answer: `+`,
+                  accept: [`+`, `(+)`, `tambah`],
+                  hint: `Faedah atas ambilan menambah untung yang boleh diagih (+).`,
+                  level: 2,
+                  size: `sm`
+                },
+                blank: {
+                  id: `p1_faa`,
+                  label: `Butiran faedah dikenakan ke atas ambilan`,
+                  answer: `Faedah Atas Ambilan`,
+                  accept: [`faedah atas ambilan`, `faa`, `faedah ambilan`],
+                  hint: `F... A... A... — caj yang dikenakan kepada pekongsi kerana membuat ambilan.`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: `XX`
+              },
+              {
+                labelType: `inline_sign`,
+                signBlank: {
+                  id: `p1_s2`,
+                  label: `Operasi`,
+                  answer: `-`,
+                  accept: [`-`, `(-)`, `tolak`],
+                  hint: `Faedah atas modal ditolak daripada untung sebelum baki diagih (-).`,
+                  level: 2,
+                  size: `sm`
+                },
+                blank: {
+                  id: `p1_fam`,
+                  label: `Ganjaran ke atas sumbangan modal`,
+                  answer: `Faedah Atas Modal`,
+                  accept: [`faedah atas modal`, `fam`, `faedah modal`],
+                  hint: `F... A... M... — dikira berdasarkan kadar % atas baki modal awal pekongsi.`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: ``
+              },
+              {
+                labelType: `inline_sign`,
+                signBlank: {
+                  id: `p1_s3`,
+                  label: `Operasi`,
+                  answer: `-`,
+                  accept: [`-`, `(-)`, `tolak`],
+                  hint: `Gaji, elaun, atau bonus pekongsi juga ditolak (-).`,
+                  level: 2,
+                  size: `sm`
+                },
+                blank: {
+                  id: `p1_gaji`,
+                  label: `Imbuhan pengurusan pekongsi`,
+                  answer: `Gaji / Elaun / Bonus Pekongsi`,
+                  accept: [`gaji`, `gaji pekongsi`, `gaji / elaun / bonus`, `gaji / elaun / bonus pekongsi`, `gaji elaun bonus`, `gaji dan bonus`],
+                  hint: `G... / E... / B... — imbuhan bulanan atau tahunan kepada pekongsi aktif.`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: `(XX)`
+              },
+              {
+                labelType: `static`,
+                text: `Baki Keuntungan untuk Diagihkan`,
+                col1: ``,
+                col2: `YY`,
+                rowClass: `is-section-row`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `p1_agih1`,
+                  label: `Pindahan bahagian Pekongsi A (Kaedah Modal Tetap)`,
+                  answer: `Akaun Semasa Pekongsi A`,
+                  accept: [`akaun semasa pekongsi a`, `ak semasa pekongsi a`, `ak. semasa pekongsi a`, `akaun semasa a`, `ak semasa a`],
+                  hint: `A... S... Pekongsi A (Jika modal berubah, guna Akaun Modal Pekongsi A).`,
+                  level: 1
+                },
+                col1: `x`,
+                col2: ``
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `p1_agih2`,
+                  label: `Pindahan bahagian Pekongsi B (Kaedah Modal Tetap)`,
+                  answer: `Akaun Semasa Pekongsi B`,
+                  accept: [`akaun semasa pekongsi b`, `ak semasa pekongsi b`, `ak. semasa pekongsi b`, `akaun semasa b`, `ak semasa b`],
+                  hint: `A... S... Pekongsi B (YY × nisbah untung rugi).`,
+                  level: 2
+                },
+                col1: `x`,
+                col2: `(YY)`,
+                rowClass: `is-total-row`
+              }
+            ]
+          },
+          {
+            type: `formula`,
+            title: `Rumus & Peraturan Akta Perkongsian 1961`,
+            subtitle: `Formula pengiraan faedah dan kadar perundangan`,
+            cards: [
+              {
+                name: `Faedah Atas Pinjaman Pekongsi (FAP)`,
+                fields: [
+                  {
+                    id: `p1_fap_kadar`,
+                    label: `Kadar faedah jika tiada perjanjian dinyatakan`,
+                    answer: `8% setahun`,
+                    accept: [`8%`, `8% setahun`, `8 peratus`],
+                    hint: `Mengikut Akta Perkongsian 1961: 8% setahun.`,
+                    level: 1
+                  },
+                  {
+                    id: `p1_fap_penyata`,
+                    label: `Penyata mana FAP direkodkan?`,
+                    answer: `Penyata Pendapatan Komprehensif`,
+                    accept: [`ppk`, `penyata pendapatan komprehensif`, `penyata pendapatan`, `belanja di ppk`],
+                    hint: `Direkod sebagai belanja dalam P... P... K... (bukan dalam Pengasingan U/R).`,
+                    level: 1
+                  }
+                ]
+              },
+              {
+                name: `Nisbah Pembahagian Untung Rugi`,
+                fields: [
+                  {
+                    id: `p1_nisbah`,
+                    label: `Jika perjanjian tidak menyatakan nisbah U/R`,
+                    answer: `Sama rata`,
+                    accept: [`sama rata`, `1:1`, `1:1:1`, `dibahagi sama rata`],
+                    hint: `Akta Perkongsian 1961 menetapkan keuntungan/kerugian dikongsi s... r...`,
+                    level: 1
+                  },
+                  {
+                    id: `p1_faa_rumus`,
+                    label: `Rumus Faedah Atas Ambilan / Modal`,
+                    answer: `% x Jumlah x Tempoh / 12`,
+                    accept: [`% x jumlah x tempoh / 12`, `% x jumlah ambilan x tempoh / 12`, `kadar x jumlah x tempoh/12`, `% x jumlah x tempoh/12`],
+                    hint: `Kadar (%) darab Jumlah darab Tempoh bulan dibahagi 12.`,
+                    level: 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `p2_ak_semasa`,
+        chapterId: `bab1`,
+        chapterTag: `Bab 1 · Perkongsian`,
+        shortTitle: `Akaun Semasa Pekongsi`,
+        title: `Akaun Semasa Pekongsi (Kaedah Modal Tetap)`,
+        reference: `Bentuk T · Pelarasan Tahunan Rakan Kongsi`,
+        description: `Isikan butiran sebelah Debit (pengurang ekuiti pekongsi) dan Kredit (penambah ekuiti pekongsi).`,
+        examinerNote: `Laporan MPM 2024: Kesilapan lazim calon ialah tertinggal Ambilan di sebelah Debit, tidak memindahkan Gaji dari Penyata Pengasingan Untung Rugi ke sebelah Kredit, dan menulis "Pembahagian Untung Rugi" sedangkan butiran tepat ialah "Pengasingan Untung Rugi".`,
+        blocks: [
+          {
+            type: `t-account`,
+            title: `Akaun Semasa Pekongsi (Bentuk T)`,
+            subtitle: `Digunakan hanya apabila perkongsian mengamalkan Kaedah Modal Tetap`,
+            accountName: `Akaun Semasa Pekongsi`,
+            debit: [
+              {
+                blank: {
+                  id: `p2_d1`,
+                  label: `Baki awal negatif (jika terlebih ambil)`,
+                  answer: `Baki b/b`,
+                  accept: [`baki b/b`, `baki awal`],
+                  hint: `B... b/b (hanya wujud di debit jika pekongsi mempunyai baki awal debit).`,
+                  level: 2
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p2_d2`,
+                  label: `Wang / barang diambil pekongsi`,
+                  answer: `Ambilan`,
+                  accept: [`ambilan`, `ambilan pekongsi`],
+                  hint: `A... — mengurangkan hak pekongsi terhadap perniagaan.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p2_d3`,
+                  label: `Caj ke atas ambilan pekongsi`,
+                  answer: `Faedah Atas Ambilan`,
+                  accept: [`faedah atas ambilan`, `faa`],
+                  hint: `F... A... A... — dipindahkan dari Penyata Pengasingan Untung Rugi.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p2_d4`,
+                  label: `Baki akhir (jika sebelah kredit melebihi debit)`,
+                  answer: `Baki h/b`,
+                  accept: [`baki h/b`, `baki akhir`],
+                  hint: `B... h/b (atau dipindah ke Akaun Modal jika berlaku kemasukan/pembubaran).`,
+                  level: 2
+                },
+                amt: `X`
+              }
+            ],
+            credit: [
+              {
+                blank: {
+                  id: `p2_k1`,
+                  label: `Baki awal kredit dari tempoh lepas`,
+                  answer: `Baki b/b`,
+                  accept: [`baki b/b`, `baki awal`],
+                  hint: `B... b/b — baki awal normal bagi Akaun Semasa.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p2_k2`,
+                  label: `Pulangan atas modal sumbangan`,
+                  answer: `Faedah Atas Modal`,
+                  accept: [`faedah atas modal`, `fam`],
+                  hint: `F... A... M... — daripada Penyata Pengasingan Untung Rugi.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p2_k3`,
+                  label: `Imbuhan pekongsi yang diperuntukkan`,
+                  answer: `Gaji / Elaun / Bonus`,
+                  accept: [`gaji`, `gaji pekongsi`, `gaji / elaun / bonus`, `gaji elaun bonus`, `gaji dan bonus`],
+                  hint: `G... / E... / B... — amaun penuh tahunan (jika sudah ambil tunai, bahagian diambil didebit sebagai Ambilan).`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p2_k4`,
+                  label: `Bahagian untung bersih diagihkan`,
+                  answer: `Pengasingan Untung Rugi`,
+                  accept: [`pengasingan untung rugi`, `pembahagian untung rugi`, `akaun pengasingan untung rugi`, `agihan untung`],
+                  hint: `P... U... R... — mengikut nisbah yang dipersetujui.`,
+                  level: 1
+                },
+                amt: `X`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `p3_ak_modal`,
+        chapterId: `bab1`,
+        chapterTag: `Bab 1 · Perkongsian`,
+        shortTitle: `Akaun Modal (Modal Berubah)`,
+        title: `Akaun Modal Pekongsi (Kaedah Modal Berubah)`,
+        reference: `Formula Sem 2 · Skema Percubaan STPM`,
+        description: `Dalam kaedah modal berubah, Akaun Semasa tidak wujud. Semua butiran digabungkan ke dalam Akaun Modal.`,
+        examinerNote: `Dalam Kaedah Modal Berubah, baki awal modal, modal tambahan (Bank), FAM, gaji, ambilan, FAA, dan Pengasingan Untung Rugi semuanya direkod terus ke dalam Akaun Modal.`,
+        blocks: [
+          {
+            type: `t-account`,
+            title: `Akaun Modal Pekongsi (Kaedah Modal Berubah)`,
+            subtitle: `Satu akaun tunggal menggantikan Akaun Modal Tetap dan Akaun Semasa`,
+            accountName: `Akaun Modal`,
+            debit: [
+              {
+                blank: {
+                  id: `p3_d1`,
+                  label: `Pengeluaran tunai / barang niaga oleh pekongsi`,
+                  answer: `Ambilan`,
+                  accept: [`ambilan`, `ambilan pekongsi`],
+                  hint: `A... — mengurangkan baki modal pekongsi.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p3_d2`,
+                  label: `Gaji yang telah diambil/dibayar kepada pekongsi`,
+                  answer: `Ambilan (Gaji)`,
+                  accept: [`ambilan (gaji)`, `ambilan gaji`, `gaji dibayar`],
+                  hint: `A... (G...) — jika gaji pekongsi telah dibayar sepanjang tahun.`,
+                  level: 2
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p3_d3`,
+                  label: `Faedah dikenakan ke atas ambilan`,
+                  answer: `Faedah Atas Ambilan`,
+                  accept: [`faedah atas ambilan`, `faa`],
+                  hint: `F... A... A...`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p3_d4`,
+                  label: `Baki akhir modal ke PKK`,
+                  answer: `Baki h/b`,
+                  accept: [`baki h/b`, `baki akhir`],
+                  hint: `B... h/b — jumlah akhir ini dibawa ke bahagian Ekuiti Pemilik PKK.`,
+                  level: 2
+                },
+                amt: `X`
+              }
+            ],
+            credit: [
+              {
+                blank: {
+                  id: `p3_k1`,
+                  label: `Modal permulaan / awal tempoh`,
+                  answer: `Baki b/b`,
+                  accept: [`baki b/b`, `baki awal`],
+                  hint: `B... b/b`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p3_k2`,
+                  label: `Suntikan modal baharu semasa tempoh`,
+                  answer: `Bank (Modal Tambahan)`,
+                  accept: [`bank`, `bank (modal tambahan)`, `modal tambahan`, `tunai`],
+                  hint: `B... (M... T...) — direkod apabila pekongsi membawa masuk modal baharu.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p3_k3`,
+                  label: `Gaji dan Faedah Atas Modal pekongsi`,
+                  answer: `Gaji & Faedah Atas Modal`,
+                  accept: [`gaji`, `faedah atas modal`, `gaji & faedah atas modal`, `gaji dan faedah atas modal`, `gaji / fam`],
+                  hint: `G... & F... A... M... — butiran yang lazimnya di Akaun Semasa masuk terus ke sini.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p3_k4`,
+                  label: `Agihan untung bersih daripada Penyata Pengasingan`,
+                  answer: `Pengasingan Untung Rugi`,
+                  accept: [`pengasingan untung rugi`, `pembahagian untung rugi`, `agihan untung`],
+                  hint: `P... U... R... — ingat: jangan guna istilah "Kongsi Untung".`,
+                  level: 1
+                },
+                amt: `X`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `p4_pkk_pembubaran`,
+        chapterId: `bab1`,
+        chapterTag: `Bab 1 · Perkongsian`,
+        shortTitle: `PKK Ekuiti & Akaun Realisasi`,
+        title: `Penyata Kedudukan Kewangan (Ekuiti Perkongsian) & Akaun Realisasi`,
+        reference: `Formula Sem 2 · Nota Pembubaran Perkongsian`,
+        description: `Uji persembahan bahagian Ekuiti & Liabiliti Penyata Kedudukan Kewangan Perkongsian serta format Akaun Realisasi semasa pembubaran.`,
+        examinerNote: `Dalam Penyata Kedudukan Kewangan Perkongsian: (1) Kaedah Modal Tetap memaparkan Akaun Modal dan Akaun Semasa secara berasingan; (2) Kaedah Modal Berubah hanya memaparkan Akaun Modal setiap pekongsi; (3) Pinjaman daripada pekongsi ialah Liabiliti Bukan Semasa (jika jangka panjang), manakala Faedah Atas Pinjaman Belum Bayar ialah Liabiliti Semasa.`,
+        blocks: [
+          {
+            type: `statement`,
+            title: `Petikan Penyata Kedudukan Kewangan Perkongsian (Ekuiti & Liabiliti)`,
+            subtitle: `Perbandingan persembahan Kaedah Modal Tetap dan Kaedah Modal Berubah`,
+            columns: [`Butiran`, `RM`, `RM`],
+            rows: [
+              { labelType: `static`, text: `Ekuiti Pemilik (Kaedah Modal Tetap)`, col1: ``, col2: ``, rowClass: `is-section-row` },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `p4_pkk_1`,
+                  label: `Akaun yang kekal pada jumlah sumbangan asal`,
+                  answer: `Akaun Modal Pekongsi`,
+                  accept: [`akaun modal`, `akaun modal pekongsi`, `modal pekongsi`],
+                  hint: `A... M... P... — baki modal tetap setiap pekongsi.`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XX`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `p4_pkk_2`,
+                  label: `Akaun yang menampung baki ambilan, gaji, faedah dan agihan untung`,
+                  answer: `Akaun Semasa Pekongsi`,
+                  accept: [`akaun semasa`, `akaun semasa pekongsi`, `baki akaun semasa`],
+                  hint: `A... S... P... — ditambah (jika kredit) atau ditolak (jika debit).`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XX`
+              },
+              { labelType: `static`, text: `Ekuiti Pemilik (Kaedah Modal Berubah)`, col1: ``, col2: ``, rowClass: `is-section-row` },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `p4_pkk_3`,
+                  label: `Satu-satunya komponen ekuiti dalam Kaedah Modal Berubah`,
+                  answer: `Akaun Modal Pekongsi (Baki Akhir)`,
+                  accept: [`akaun modal`, `akaun modal pekongsi`, `akaun modal pekongsi (baki akhir)`, `modal pekongsi`],
+                  hint: `A... M... P... — mengambil baki h/b terus daripada Akaun Modal.`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XXX`
+              },
+              { labelType: `static`, text: `Liabiliti Berkaitan Pekongsi`, col1: ``, col2: ``, rowClass: `is-section-row` },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `p4_pkk_4`,
+                  label: `Pinjaman jangka panjang daripada pekongsi (Liabiliti Bukan Semasa)`,
+                  answer: `Pinjaman Pekongsi`,
+                  accept: [`pinjaman pekongsi`, `pinjaman daripada pekongsi`, `pinjaman`],
+                  hint: `P... P... — tidak dimasukkan ke dalam bahagian ekuiti pemilik.`,
+                  level: 2
+                },
+                col1: ``,
+                col2: `XX`
+              }
+            ]
+          },
+          {
+            type: `t-account`,
+            title: `Akaun Realisasi (Semasa Pembubaran Perkongsian)`,
+            subtitle: `Mengira Untung atau Rugi Realisasi sebelum dibahagi kepada Akaun Modal`,
+            accountName: `Akaun Realisasi`,
+            debit: [
+              {
+                blank: {
+                  id: `p4_rd1`,
+                  label: `Semua aset selain tunai/bank ditutup pada nilai ini`,
+                  answer: `Aset (Nilai Buku)`,
+                  accept: [`aset`, `aset (nilai buku)`, `aset nilai buku`, `nilai buku aset`],
+                  hint: `A... (N... B...) — kos ditolak susut nilai terkumpul.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p4_rd2`,
+                  label: `Kos pentadbiran membubarkan perniagaan`,
+                  answer: `Bank (Belanja Realisasi)`,
+                  accept: [`bank (belanja realisasi)`, `belanja realisasi`, `bank`],
+                  hint: `B... (B... R...) — dibayar melalui bank.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p4_rd3`,
+                  label: `Liabiliti luar jangka yang ditemui dan dibayar`,
+                  answer: `Bank (Liabiliti Tambahan)`,
+                  accept: [`bank (liabiliti tambahan)`, `liabiliti tambahan`],
+                  hint: `B... (L... T...) — contohnya bil utiliti tertunggak yang baru diketahui.`,
+                  level: 2
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p4_rd4`,
+                  label: `Jika jumlah kredit melebihi jumlah debit`,
+                  answer: `Modal Pekongsi (Untung Realisasi)`,
+                  accept: [`untung realisasi`, `modal pekongsi`, `modal pekongsi (untung realisasi)`, `modal a & b (untung realisasi)`],
+                  hint: `M... P... (U... R...) — diagih mengikut nisbah U/R.`,
+                  level: 1
+                },
+                amt: `X`
+              }
+            ],
+            credit: [
+              {
+                blank: {
+                  id: `p4_rk1`,
+                  label: `Tunai diterima daripada pelupusan aset & kutipan ABT`,
+                  answer: `Bank (Jualan Aset)`,
+                  accept: [`bank (jualan aset)`, `jualan aset`, `bank`],
+                  hint: `B... (J... A...) — wang tunai masuk ke bank.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p4_rk2`,
+                  label: `Diskaun diperoleh semasa menjelaskan ABB`,
+                  answer: `Bank (Diskaun ABB)`,
+                  accept: [`bank (diskaun abb)`, `diskaun abb`, `diskaun diterima`],
+                  hint: `B... (D... A...) — potongan bayaran kepada pemiutang.`,
+                  level: 2
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p4_rk3`,
+                  label: `Aset bukan semasa diambil alih oleh pekongsi`,
+                  answer: `Modal Pekongsi (Ambil Alih Aset)`,
+                  accept: [`modal pekongsi`, `modal pekongsi (ambil alih aset)`, `modal pekongsi (ambil alih abs)`, `modal (ambil alih aset)`],
+                  hint: `M... P... (A... A... A...) — nilai dipersetujui ditolak daripada modal pekongsi tersebut.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `p4_rk4`,
+                  label: `Jika jumlah debit melebihi jumlah kredit`,
+                  answer: `Modal Pekongsi (Rugi Realisasi)`,
+                  accept: [`rugi realisasi`, `modal pekongsi (rugi realisasi)`, `modal a & b (rugi realisasi)`],
+                  hint: `M... P... (R... R...) — diagih mengikut nisbah U/R.`,
+                  level: 1
+                },
+                amt: `X`
+              }
+            ]
+          },
+          {
+            type: `formula`,
+            title: `Peraturan Garner lawan Murray & Pinjaman PKK`,
+            subtitle: `Konsep utama pembubaran dan liabiliti perkongsian`,
+            cards: [
+              {
+                name: `Peraturan Garner lawan Murray`,
+                fields: [
+                  {
+                    id: `p4_glm`,
+                    label: `Nisbah tanggungan kekurangan modal pekongsi tak solven`,
+                    answer: `Nisbah modal akhir`,
+                    accept: [`nisbah modal`, `nisbah modal akhir`, `nisbah baki modal`],
+                    hint: `Pekongsi solven menanggung defisit mengikut n... m... akhir masing-masing (bukan nisbah U/R).`,
+                    level: 1
+                  }
+                ]
+              },
+              {
+                name: `Faedah Pinjaman Pekongsi Belum Bayar (PKK)`,
+                fields: [
+                  {
+                    id: `p4_pkk_ls`,
+                    label: `Pengelasan di Penyata Kedudukan Kewangan`,
+                    answer: `Liabiliti Semasa`,
+                    accept: [`liabiliti semasa`, `ls`],
+                    hint: `L... S... — tidak dimasukkan ke Akaun Semasa.`,
+                    level: 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      /* ================= BAB 2: REKOD TIDAK LENGKAP ================= */
+      {
+        id: `rtl1_modal`,
+        chapterId: `bab2`,
+        chapterTag: `Bab 2 · Rekod Tidak Lengkap`,
+        shortTitle: `Kaedah Perbandingan Modal`,
+        title: `Penyata Mengira Modal & Penyata Menghitung Untung Bersih`,
+        reference: `Formula Sem 2 · Pendekatan Penyata Kedudukan Kewangan`,
+        description: `Lengkapkan kaedah perbandingan modal untuk mengira modal awal/akhir dan menentukan untung bersih.`,
+        examinerNote: `Laporan MPM 2024: Bezakan dua kaedah Rekod Tidak Lengkap — (1) Kaedah Perbandingan Modal (pendekatan PKK: membandingkan modal awal dengan modal akhir) dan (2) Kaedah Analisis (pendekatan PPK: menganalisis rekod urus niaga).`,
+        blocks: [
+          {
+            type: `statement`,
+            title: `Penyata Mengira Modal Awal / Modal Akhir`,
+            subtitle: `Berdasarkan persamaan perakaunan: Modal = Aset - Liabiliti`,
+            columns: [`Butiran`, `RM`, `RM`],
+            rows: [
+              { labelType: `static`, text: `Aset`, col1: ``, col2: ``, rowClass: `is-section-row` },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `rtl1_abs`,
+                  label: `Aset bukan semasa selepas pelarasan susut nilai`,
+                  answer: `Kenderaan (- Susut Nilai Terkumpul)`,
+                  accept: [`kenderaan (- snt)`, `kenderaan ( - snt )`, `kenderaan (- susut nilai terkumpul)`, `kenderaan tolak snt`, `kenderaan`],
+                  hint: `K... (- S... N... T...) — semua ABS ditolak SNT pada tarikh tersebut.`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: ``
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `rtl1_abt`,
+                  label: `Penghutang selepas peruntukan`,
+                  answer: `Akaun Belum Terima (- PRRN)`,
+                  accept: [`akaun belum terima`, `abt`, `abt (- prrn)`, `akaun belum terima (- prrn)`, `akaun belum terima ( - prrn )`],
+                  hint: `A... B... T... (- P... R... R... N...)`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: ``
+              },
+              {
+                labelType: `static`,
+                text: `Inventori, Tunai / Bank, Belanja Prabayar`,
+                col1: `X`,
+                col2: `XX`
+              },
+              { labelType: `static`, text: `( - ) Liabiliti`, col1: ``, col2: ``, rowClass: `is-section-row` },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `rtl1_abb`,
+                  label: `Pemiutang & kemudahan bank jangka pendek`,
+                  answer: `Akaun Belum Bayar & Overdraf Bank`,
+                  accept: [`akaun belum bayar`, `abb`, `akaun belum bayar & overdraf bank`, `akaun belum bayar, overdraf bank`, `abb & overdraf bank`],
+                  hint: `A... B... B... & O... B... (serta Gaji/Belanja Belum Bayar).`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: `(XX)`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `rtl1_hasil`,
+                  label: `Hasil terhasil daripada Aset - Liabiliti`,
+                  answer: `Modal Awal / Modal Akhir`,
+                  accept: [`modal awal`, `modal akhir`, `modal`, `modal awal / modal akhir`, `modal awal / akhir`],
+                  hint: `M... A... / M... A...`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XXX`,
+                rowClass: `is-total-row`
+              }
+            ]
+          },
+          {
+            type: `statement`,
+            title: `Penyata Menghitung Untung atau Rugi Bersih`,
+            subtitle: `Kaedah Perbandingan Modal`,
+            columns: [`Butiran`, `RM`, `RM`],
+            rows: [
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `rtl1_ma`,
+                  label: `Baki modal pada penghujung tempoh`,
+                  answer: `Modal Akhir`,
+                  accept: [`modal akhir`],
+                  hint: `M... A... — nilai daripada Penyata Mengira Modal Akhir.`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XX`
+              },
+              {
+                labelType: `inline_sign`,
+                signBlank: {
+                  id: `rtl1_s1`,
+                  label: `Operasi`,
+                  answer: `+`,
+                  accept: [`+`, `(+)`, `tambah`],
+                  hint: `Ambilan ditambah semula (+) kerana ia mengurangkan modal akhir.`,
+                  level: 2,
+                  size: `sm`
+                },
+                blank: {
+                  id: `rtl1_amb`,
+                  label: `Pengeluaran pemilik sepanjang tempoh`,
+                  answer: `Ambilan`,
+                  accept: [`ambilan`],
+                  hint: `A... — termasuk tunai atau barang niaga kegunaan peribadi.`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `X`
+              },
+              {
+                labelType: `inline_sign`,
+                signBlank: {
+                  id: `rtl1_s2`,
+                  label: `Operasi`,
+                  answer: `-`,
+                  accept: [`-`, `(-)`, `tolak`],
+                  hint: `Modal tambahan ditolak (-) kerana ia bukan untung perniagaan.`,
+                  level: 2,
+                  size: `sm`
+                },
+                blank: {
+                  id: `rtl1_mt`,
+                  label: `Suntikan modal baharu oleh pemilik`,
+                  answer: `Modal Tambahan`,
+                  accept: [`modal tambahan`, `modal baru`, `modal baharu`],
+                  hint: `M... T...`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `(X)`
+              },
+              {
+                labelType: `inline_sign`,
+                signBlank: {
+                  id: `rtl1_s3`,
+                  label: `Operasi`,
+                  answer: `-`,
+                  accept: [`-`, `(-)`, `tolak`],
+                  hint: `Modal awal ditolak (-) untuk mendapat perubahan modal bersih.`,
+                  level: 2,
+                  size: `sm`
+                },
+                blank: {
+                  id: `rtl1_m0`,
+                  label: `Baki modal pada permulaan tempoh`,
+                  answer: `Modal Awal`,
+                  accept: [`modal awal`],
+                  hint: `M... A...`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `(XX)`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `rtl1_ub`,
+                  label: `Hasil akhir (jika positif)`,
+                  answer: `Untung Bersih`,
+                  accept: [`untung bersih`, `untung bersih / (rugi bersih)`, `untung atau rugi bersih`],
+                  hint: `U... B... (atau Rugi Bersih jika negatif).`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XX`,
+                rowClass: `is-total-row`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `rtl2_abt`,
+        chapterId: `bab2`,
+        chapterTag: `Bab 2 · Rekod Tidak Lengkap`,
+        shortTitle: `Akaun Kawalan ABT`,
+        title: `Akaun Kawalan Belum Terima (Mencari Jualan Kredit)`,
+        reference: `Kaedah Analisis · Akaun Penghutang`,
+        description: `Lengkapkan Akaun Kawalan Belum Terima untuk menentukan angka pengimbang Jualan Kredit dan Jumlah Jualan.`,
+        examinerNote: `Laporan MPM 2020: Kebanyakan calon dapat mengisi baki awal, pulangan jualan, hutang lapuk, dan diskaun diberi dengan tepat, namun sering cuai menentukan jumlah kutipan bank daripada penghutang. Pastikan jualan tunai TIDAK dimasukkan ke dalam Akaun Kawalan ABT!`,
+        blocks: [
+          {
+            type: `t-account`,
+            title: `Akaun Kawalan Belum Terima (ABT)`,
+            subtitle: `Digunakan untuk mencari Jualan Kredit sebagai angka pengimbang`,
+            accountName: `Akaun Kawalan Belum Terima`,
+            debit: [
+              {
+                blank: {
+                  id: `rtl2_d1`,
+                  label: `Baki awal penghutang`,
+                  answer: `Baki b/b`,
+                  accept: [`baki b/b`, `baki awal`],
+                  hint: `B... b/b — baki ABT pada awal tempoh.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `rtl2_d2`,
+                  label: `Angka pengimbang utama akaun ini`,
+                  answer: `Jualan Kredit`,
+                  accept: [`jualan kredit`, `jualan`],
+                  hint: `J... K... — jualan secara kredit sepanjang tempoh.`,
+                  level: 1
+                },
+                amt: `XX`
+              },
+              {
+                blank: {
+                  id: `rtl2_d3`,
+                  label: `Cek pelanggan yang ditolak oleh bank`,
+                  answer: `Bank (Cek Tak Laku)`,
+                  accept: [`cek tak laku`, `bank (cek tak laku)`, `cek tak layan`, `bank`],
+                  hint: `B... (C... T... L...) — hutang penghutang diwujudkan semula.`,
+                  level: 2
+                },
+                amt: `X`
+              }
+            ],
+            credit: [
+              {
+                blank: {
+                  id: `rtl2_k1`,
+                  label: `Kutipan tunai / cek daripada penghutang`,
+                  answer: `Bank / Tunai`,
+                  accept: [`bank`, `tunai`, `bank / tunai`, `tunai / bank`, `kutipan bank`],
+                  hint: `B... / T... — bayaran diterima daripada pelanggan kredit.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `rtl2_k2`,
+                  label: `Potongan tunai diberi kepada pelanggan`,
+                  answer: `Diskaun Diberi`,
+                  accept: [`diskaun diberi`],
+                  hint: `D... D... — mengurangkan baki ABT.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `rtl2_k3`,
+                  label: `Barang niaga dipulangkan oleh pelanggan`,
+                  answer: `Pulangan Jualan`,
+                  accept: [`pulangan jualan`, `pulangan masuk`],
+                  hint: `P... J... (atau Pulangan Masuk).`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `rtl2_k4`,
+                  label: `Hutang pelanggan yang tidak dapat dikutip`,
+                  answer: `Hutang Lapuk`,
+                  accept: [`hutang lapuk`, `hutang lapuk dihapus kira`],
+                  hint: `H... L... — dihapus kira daripada ABT.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `rtl2_k5`,
+                  label: `Baki akhir penghutang`,
+                  answer: `Baki h/b`,
+                  accept: [`baki h/b`, `baki akhir`],
+                  hint: `B... h/b`,
+                  level: 2
+                },
+                amt: `X`
+              }
+            ]
+          },
+          {
+            type: `formula`,
+            title: `Penentuan Jumlah Jualan`,
+            subtitle: `Gabungan jualan tunai dan jualan kredit`,
+            cards: [
+              {
+                name: `Rumus Jumlah Jualan`,
+                fields: [
+                  {
+                    id: `rtl2_f1`,
+                    label: `Lengkapkan rumus Jumlah Jualan`,
+                    answer: `Jualan Tunai + Jualan Kredit`,
+                    accept: [`jualan tunai + jualan kredit`, `jualan kredit + jualan tunai`],
+                    hint: `J... T... + J... K...`,
+                    level: 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `rtl3_abb`,
+        chapterId: `bab2`,
+        chapterTag: `Bab 2 · Rekod Tidak Lengkap`,
+        shortTitle: `Akaun Kawalan ABB`,
+        title: `Akaun Kawalan Belum Bayar (Mencari Belian Kredit)`,
+        reference: `Kaedah Analisis · Akaun Pemiutang`,
+        description: `Lengkapkan Akaun Kawalan Belum Bayar untuk mendapatkan Belian Kredit dan Jumlah Belian.`,
+        examinerNote: `Laporan MPM 2020: Ramai calon melakukan kesilapan menolak ambilan barang niaga semasa menghitung Jumlah Belian. Ambilan barang niaga tidak ditolak daripada jumlah belian, sebaliknya ditolak daripada Kos Barang Tersedia untuk Dijual dalam PPK!`,
+        blocks: [
+          {
+            type: `t-account`,
+            title: `Akaun Kawalan Belum Bayar (ABB)`,
+            subtitle: `Digunakan untuk mencari Belian Kredit sebagai angka pengimbang`,
+            accountName: `Akaun Kawalan Belum Bayar`,
+            debit: [
+              {
+                blank: {
+                  id: `rtl3_d1`,
+                  label: `Bayaran dibuat kepada pembekal`,
+                  answer: `Bank / Tunai`,
+                  accept: [`bank`, `tunai`, `bank / tunai`, `tunai / bank`],
+                  hint: `B... / T... — mengurangkan hutang kepada pemiutang.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `rtl3_d2`,
+                  label: `Potongan tunai diperoleh daripada pembekal`,
+                  answer: `Diskaun Diterima`,
+                  accept: [`diskaun diterima`],
+                  hint: `D... D... — hasil kepada perniagaan, mengurangkan ABB.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `rtl3_d3`,
+                  label: `Barang dipulangkan kepada pembekal`,
+                  answer: `Pulangan Belian`,
+                  accept: [`pulangan belian`, `pulangan keluar`],
+                  hint: `P... B... (atau Pulangan Keluar).`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `rtl3_d4`,
+                  label: `Pindahan baki kontra dengan ABT (jika ada)`,
+                  answer: `Kontra (ABT)`,
+                  accept: [`kontra`, `kontra (abt)`, `akaun belum terima`, `abt`],
+                  hint: `K... (ABT) — tolak selesai hutang silang.`,
+                  level: 2
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `rtl3_d5`,
+                  label: `Baki akhir pemiutang`,
+                  answer: `Baki h/b`,
+                  accept: [`baki h/b`, `baki akhir`],
+                  hint: `B... h/b`,
+                  level: 2
+                },
+                amt: `X`
+              }
+            ],
+            credit: [
+              {
+                blank: {
+                  id: `rtl3_k1`,
+                  label: `Baki awal pemiutang`,
+                  answer: `Baki b/b`,
+                  accept: [`baki b/b`, `baki awal`],
+                  hint: `B... b/b — baki awal ABB.`,
+                  level: 1
+                },
+                amt: `X`
+              },
+              {
+                blank: {
+                  id: `rtl3_k2`,
+                  label: `Angka pengimbang utama akaun ini`,
+                  answer: `Belian Kredit`,
+                  accept: [`belian kredit`, `belian`],
+                  hint: `B... K... — belian barang niaga secara kredit.`,
+                  level: 1
+                },
+                amt: `XX`
+              }
+            ]
+          },
+          {
+            type: `formula`,
+            title: `Penentuan Jumlah Belian & Rekod Sumber`,
+            subtitle: `Rumus jumlah belian dan sumber maklumat utama kaedah analisis`,
+            cards: [
+              {
+                name: `Rumus Jumlah Belian`,
+                fields: [
+                  {
+                    id: `rtl3_f1`,
+                    label: `Lengkapkan rumus Jumlah Belian`,
+                    answer: `Belian Tunai + Belian Kredit`,
+                    accept: [`belian tunai + belian kredit`, `belian kredit + belian tunai`],
+                    hint: `B... T... + B... K... (Jangan tolak ambilan barang di sini).`,
+                    level: 1
+                  }
+                ]
+              },
+              {
+                name: `4 Rekod Utama Diperlukan (Soalan Teori MPM 2024)`,
+                fields: [
+                  {
+                    id: `rtl3_f2`,
+                    label: `Nyatakan dua contoh rekod perniagaan diperlukan`,
+                    answer: `Buku Tunai dan Penyata Bank`,
+                    accept: [`buku tunai`, `penyata bank`, `buku tunai dan penyata bank`, `rekod penghutang dan pemiutang`, `rekod aset dan liabiliti`, `dokumen sumber`],
+                    hint: `Contoh diterima MPM: Buku tunai dan penyata bank, Rekod penghutang & pemiutang, Rekod aset & liabiliti, Dokumen sumber.`,
+                    level: 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `rtl4_ppk_pkk`,
+        chapterId: `bab2`,
+        chapterTag: `Bab 2 · Rekod Tidak Lengkap`,
+        shortTitle: `PPK & PKK (Kaedah Analisis)`,
+        title: `Penyata Pendapatan Komprehensif & Penyata Kedudukan Kewangan`,
+        reference: `Sukatan 5.3 · Pelarasan Belanja, Hasil & Ambilan Barang`,
+        description: `Lengkapkan struktur Penyata Pendapatan Komprehensif (PPK) dan Penyata Kedudukan Kewangan (PKK) bagi perniagaan milikan tunggal.`,
+        examinerNote: `Pastikan pelarasan belanja/hasil (prabayar & belum bayar/terima) serta susut nilai aset bukan semasa dihitung sebelum memindahkan angka ke PPK dan PKK.`,
+        blocks: [
+          {
+            type: `statement`,
+            title: `Penyata Pendapatan Komprehensif bagi tahun berakhir ...`,
+            subtitle: `Bahagian Perdagangan dan Untung Rugi`,
+            columns: [`Butiran`, `RM`, `RM`],
+            rows: [
+              {
+                labelType: `static`,
+                text: `Jualan (Tunai + Kredit)`,
+                col1: ``,
+                col2: `XX`
+              },
+              {
+                labelType: `inline_sign`,
+                signBlank: {
+                  id: `rtl4_s1`,
+                  label: `Operasi`,
+                  answer: `-`,
+                  accept: [`-`, `(-)`, `tolak`],
+                  hint: `Pulangan jualan ditolak daripada jualan (-).`,
+                  level: 2,
+                  size: `sm`
+                },
+                blank: {
+                  id: `rtl4_pj`,
+                  label: `Pelarasan jualan`,
+                  answer: `Pulangan Jualan`,
+                  accept: [`pulangan jualan`, `pulangan masuk`],
+                  hint: `P... J...`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `(X)`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `rtl4_jb`,
+                  label: `Hasil daripada jualan selepas pulangan`,
+                  answer: `Jualan Bersih`,
+                  accept: [`jualan bersih`],
+                  hint: `J... B...`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XX`,
+                rowClass: `is-section-row`
+              },
+              { labelType: `static`, text: `( - ) Kos Jualan:`, col1: ``, col2: `` },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `rtl4_ia`,
+                  label: `Stok pada permulaan tahun`,
+                  answer: `Inventori Awal`,
+                  accept: [`inventori awal`, `stok awal`],
+                  hint: `I... A...`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: ``
+              },
+              {
+                labelType: `static`,
+                text: `( + ) Belian ( - ) Pulangan Belian`,
+                col1: `X`,
+                col2: ``
+              },
+              {
+                labelType: `inline_sign`,
+                signBlank: {
+                  id: `rtl4_s2`,
+                  label: `Operasi`,
+                  answer: `-`,
+                  accept: [`-`, `(-)`, `tolak`],
+                  hint: `Ambilan barang niaga ditolak (-) daripada kos barang tersedia untuk dijual.`,
+                  level: 2,
+                  size: `sm`
+                },
+                blank: {
+                  id: `rtl4_abn`,
+                  label: `Barang niaga diambil pemilik pada kos`,
+                  answer: `Ambilan Barang Niaga`,
+                  accept: [`ambilan`, `ambilan barang`, `ambilan barang niaga`, `ambilan stok`],
+                  hint: `A... B... N... — ingat, ini ditolak di Kos Jualan (pada harga kos)!`,
+                  level: 1
+                },
+                col1: `(X)`,
+                col2: ``
+              },
+              {
+                labelType: `inline_sign`,
+                signBlank: {
+                  id: `rtl4_s3`,
+                  label: `Operasi`,
+                  answer: `-`,
+                  accept: [`-`, `(-)`, `tolak`],
+                  hint: `Inventori akhir ditolak (-) untuk mendapat Kos Jualan.`,
+                  level: 2,
+                  size: `sm`
+                },
+                blank: {
+                  id: `rtl4_ik`,
+                  label: `Stok pada penghujung tempoh`,
+                  answer: `Inventori Akhir`,
+                  accept: [`inventori akhir`, `stok akhir`],
+                  hint: `I... A...`,
+                  level: 1
+                },
+                col1: `(X)`,
+                col2: `(XX)`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `rtl4_uk`,
+                  label: `Jualan Bersih tolak Kos Jualan`,
+                  answer: `Untung Kasar`,
+                  accept: [`untung kasar`],
+                  hint: `U... K...`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XX`,
+                rowClass: `is-section-row`
+              },
+              {
+                labelType: `static`,
+                text: `( + ) Hasil Operasi (Diskaun Diterima, Sewa, dll.)`,
+                col1: ``,
+                col2: `X`
+              },
+              {
+                labelType: `static`,
+                text: `( - ) Belanja Operasi (Susut Nilai, Hutang Lapuk, Sewa, dll.)`,
+                col1: ``,
+                col2: `(XX)`
+              },
+              {
+                labelType: `static`,
+                text: `Untung Bersih`,
+                col1: ``,
+                col2: `XX`,
+                rowClass: `is-total-row`
+              }
+            ]
+          },
+          {
+            type: `statement`,
+            title: `Penyata Kedudukan Kewangan pada ... (Bahagian Ekuiti)`,
+            subtitle: `Menunjukkan komponen modal akhir milikan tunggal`,
+            columns: [`Butiran`, `RM`, `RM`],
+            rows: [
+              { labelType: `static`, text: `Ekuiti Pemilik`, col1: ``, col2: ``, rowClass: `is-section-row` },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `rtl4_pkk_m0`,
+                  label: `Modal pada awal tempoh`,
+                  answer: `Modal Awal`,
+                  accept: [`modal awal`, `modal`],
+                  hint: `M... A...`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XX`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `rtl4_pkk_ub`,
+                  label: `Untung daripada PPK`,
+                  answer: `(+) Untung Bersih`,
+                  accept: [`untung bersih`, `(+) untung bersih`, `+ untung bersih`, `tambah untung bersih`],
+                  hint: `(+) U... B...`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `X`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `rtl4_pkk_amb`,
+                  label: `Semua ambilan tunai & barang niaga`,
+                  answer: `(-) Ambilan`,
+                  accept: [`ambilan`, `(-) ambilan`, `- ambilan`, `tolak ambilan`],
+                  hint: `(-) A...`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `(X)`
+              },
+              {
+                labelType: `static`,
+                text: `Modal Akhir`,
+                col1: ``,
+                col2: `XX`,
+                rowClass: `is-total-row`
+              }
+            ]
+          }
+        ]
+      },
+
+      /* ================= BAB 3: SYARIKAT BERHAD ================= */
+      {
+        id: `sb1_jurnal`,
+        chapterId: `bab3`,
+        chapterTag: `Bab 3 · Syarikat Berhad`,
+        shortTitle: `Catatan Jurnal Modal Syer`,
+        title: `Catatan Jurnal Terbitan Syer, Terbitan Bonus, Terbitan Hak & Dividen`,
+        reference: `Akta Syarikat 2016 · Tiada Nilai Par`,
+        description: `Hafal pasangan akaun Debit dan Kredit bagi semua urus niaga modal syer syarikat berhad.`,
+        examinerNote: `Di bawah Akta Syarikat 2016, konsep nilai par/nominal dimansuhkan dan terbitan syer adalah pada bayaran penuh sahaja (tiada lagi akaun Premium Syer). Terbitan hak yang baru diisytiharkan TIDAK mempunyai catatan jurnal sehingga dilaksanakan.`,
+        blocks: [
+          {
+            type: `journal`,
+            title: `Jurnal Am Urus Niaga Modal Syer`,
+            subtitle: `Isikan akaun yang didebitkan dan dikreditkan bagi setiap situasi`,
+            entries: [
+              {
+                situation: `1. Terbitan Syer Ekuiti / Keutamaan untuk tunai`,
+                debit: {
+                  id: `sb1_j1_dt`,
+                  label: `Debit (Dt)`,
+                  answer: `Bank`,
+                  accept: [`bank`, `tunai`, `bank / tunai`],
+                  hint: `Aset tunai masuk ke B...`,
+                  level: 1
+                },
+                credit: {
+                  id: `sb1_j1_kt`,
+                  label: `Kredit (Kt)`,
+                  answer: `Syer Ekuiti / Syer Keutamaan`,
+                  accept: [`syer ekuiti`, `syer keutamaan`, `syer ekuiti / syer keutamaan`, `modal syer`],
+                  hint: `S... E... / S... K... (unit × harga sesyer).`,
+                  level: 1
+                },
+                note: `Jika diterbitkan untuk memperoleh aset (cth. Tanah), Debit: Tanah pada nilai saksama.`
+              },
+              {
+                situation: `2. Terbitan Syer Bonus (1 : X) kepada pemegang syer sedia ada`,
+                debit: {
+                  id: `sb1_j2_dt`,
+                  label: `Debit (Dt)`,
+                  answer: `Perolehan Tertahan`,
+                  accept: [`perolehan tertahan`, `untung terkumpul`, `rizab hasil`, `perolehan tertahan / untung terkumpul`],
+                  hint: `P... T... (atau Untung Terkumpul) berkurang kerana dipermodalkan.`,
+                  level: 1
+                },
+                credit: {
+                  id: `sb1_j2_kt`,
+                  label: `Kredit (Kt)`,
+                  answer: `Syer Ekuiti`,
+                  accept: [`syer ekuiti`, `modal syer ekuiti`],
+                  hint: `S... E... (unit × nisbah × harga sesyer). Tiada aliran tunai!`,
+                  level: 1
+                },
+                note: `Kesan: Perolehan tertahan ↓, bilangan & amaun Syer Ekuiti ↑, jumlah ekuiti TIDAK berubah.`
+              },
+              {
+                situation: `3a. Terbitan Hak baru DIISYTIHARKAN (belum dilaksanakan)`,
+                debit: {
+                  id: `sb1_j3a_dt`,
+                  label: `Catatan Diperlukan`,
+                  answer: `Tiada Catatan Jurnal`,
+                  accept: [`tiada`, `tiada catatan`, `tiada catatan jurnal`, `tiada jurnal`],
+                  hint: `T... C... J... — tawaran hak sahaja belum melibatkan aliran masuk tunai.`,
+                  level: 1
+                },
+                credit: {
+                  id: `sb1_j3a_kt`,
+                  label: `Status`,
+                  answer: `Tiada Catatan Jurnal`,
+                  accept: [`tiada`, `tiada catatan`, `tiada catatan jurnal`, `-`],
+                  hint: `Hanya memo/nota sehingga pemegang syer melaksanakannya.`,
+                  level: 2
+                },
+                note: `Jika soalan hanya beri tarikh isytihar tanpa tarikh laksana, ia dianggap diisytihar & dilaksanakan serentak.`
+              },
+              {
+                situation: `3b. Terbitan Hak DILAKSANAKAN (dilanggan pemegang syer)`,
+                debit: {
+                  id: `sb1_j3b_dt`,
+                  label: `Debit (Dt)`,
+                  answer: `Bank`,
+                  accept: [`bank`, `tunai`, `bank / tunai`],
+                  hint: `B... — tunai diterima daripada langganan hak.`,
+                  level: 1
+                },
+                credit: {
+                  id: `sb1_j3b_kt`,
+                  label: `Kredit (Kt)`,
+                  answer: `Syer Ekuiti`,
+                  accept: [`syer ekuiti`, `modal syer ekuiti`],
+                  hint: `S... E... (unit syer hak × harga terbitan hak).`,
+                  level: 1
+                },
+                note: `Harga terbitan hak lazimnya lebih rendah daripada harga pasaran semasa.`
+              },
+              {
+                situation: `4. Pengisytiharan Dividen Tunai (belum dibayar)`,
+                debit: {
+                  id: `sb1_j4_dt`,
+                  label: `Debit (Dt)`,
+                  answer: `Perolehan Tertahan`,
+                  accept: [`perolehan tertahan`, `dividen`, `untung terkumpul`],
+                  hint: `P... T... — mengurangkan rizab hasil.`,
+                  level: 1
+                },
+                credit: {
+                  id: `sb1_j4_kt`,
+                  label: `Kredit (Kt)`,
+                  answer: `Dividen Belum Bayar`,
+                  accept: [`dividen belum bayar`, `dividen dicadangkan`],
+                  hint: `D... B... B... — liabiliti semasa sehingga tarikh pembayaran.`,
+                  level: 1
+                },
+                note: `Apabila dibayar tunai kelak: Dt Dividen Belum Bayar / Kt Bank.`
+              },
+              {
+                situation: `5. Pengisytiharan Dividen Syer (diagih pada tarikh akan datang)`,
+                debit: {
+                  id: `sb1_j5_dt`,
+                  label: `Debit (Dt)`,
+                  answer: `Perolehan Tertahan`,
+                  accept: [`perolehan tertahan`, `untung terkumpul`],
+                  hint: `P... T... — menggunakan nilai pasaran syer yang diisytiharkan.`,
+                  level: 2
+                },
+                credit: {
+                  id: `sb1_j5_kt`,
+                  label: `Kredit (Kt)`,
+                  answer: `Syer Ekuiti Boleh Agih`,
+                  accept: [`syer ekuiti boleh agih`, `dividen syer boleh agih`],
+                  hint: `S... E... B... A... — dilaporkan di bahagian ekuiti pemegang syer (bukan liabiliti!).`,
+                  level: 1
+                },
+                note: `Apabila diagihkan: Dt Syer Ekuiti Boleh Agih / Kt Syer Ekuiti.`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `sb2_ekuiti`,
+        chapterId: `bab3`,
+        chapterTag: `Bab 3 · Syarikat Berhad`,
+        shortTitle: `PKK Ekuiti Pemegang Syer`,
+        title: `Penyata Kedudukan Kewangan — Bahagian Ekuiti Pemegang Syer (MFRS 101)`,
+        reference: `Sukatan 7.2, 7.5 & 7.6 · Syarikat Berhad`,
+        description: `Susun komponen Modal Diterbitkan, Rizab Hasil, dan Rizab Modal dalam bahagian Ekuiti Syarikat Berhad.`,
+        examinerNote: `Kegunaan Rizab Hasil (Perolehan Tertahan) menurut Sukatan 7.5: (1) Agihan dividen tunai atau dividen syer (terbitan syer bonus), (2) Penebusan syer keutamaan, dan (3) Beli balik syer ekuiti. Rizab Penilaian Semula ialah Rizab Modal dan TIDAK boleh diagihkan sebagai dividen tunai.`,
+        blocks: [
+          {
+            type: `statement`,
+            title: `Penyata Kedudukan Kewangan pada ... (Petikan Ekuiti)`,
+            subtitle: `Format MFRS 101 & Akta Syarikat 2016`,
+            columns: [`Ekuiti Pemegang Syer`, `RM`, `RM`],
+            rows: [
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `sb2_h1`,
+                  label: `Tajuk kecil bagi modal syer syarikat`,
+                  answer: `Modal Diterbitkan dan Berbayar Penuh`,
+                  accept: [`modal diterbitkan`, `modal diterbitkan dan berbayar penuh`, `modal syer diterbitkan`],
+                  hint: `M... D... dan B... P...`,
+                  level: 1
+                },
+                col1: ``,
+                col2: ``,
+                rowClass: `is-section-row`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `sb2_sk`,
+                  label: `Syer dengan kadar dividen tetap`,
+                  answer: `Syer Keutamaan`,
+                  accept: [`syer keutamaan`, `syer keutamaan terkumpul`, `unit syer keutamaan`],
+                  hint: `... unit S... K... [kadar %]`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XX`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `sb2_se`,
+                  label: `Syer biasa dengan hak mengundi`,
+                  answer: `Syer Ekuiti`,
+                  accept: [`syer ekuiti`, `unit syer ekuiti`],
+                  hint: `... unit S... E...`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XX`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `sb2_seba`,
+                  label: `Dividen syer diisytiharkan tetapi belum diagihkan`,
+                  answer: `Syer Ekuiti Boleh Agih`,
+                  accept: [`syer ekuiti boleh agih`],
+                  hint: `S... E... B... A...`,
+                  level: 2
+                },
+                col1: ``,
+                col2: `X`
+              },
+              { labelType: `static`, text: `Rizab`, col1: ``, col2: ``, rowClass: `is-section-row` },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `sb2_pt`,
+                  label: `Komponen Rizab Hasil`,
+                  answer: `Perolehan Tertahan`,
+                  accept: [`perolehan tertahan`, `untung terkumpul`, `rizab hasil`],
+                  hint: `P... T... (Baki awal + Untung Bersih - Dividen - Terbitan Bonus).`,
+                  level: 1
+                },
+                col1: `XX`,
+                col2: ``
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `sb2_rps`,
+                  label: `Komponen Rizab Modal (penilaian semula aset)`,
+                  answer: `Rizab Penilaian Semula`,
+                  accept: [`rizab penilaian semula`, `rizab modal`],
+                  hint: `R... P... S... (contoh rizab modal lain: rizab pertukaran mata wang asing).`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: `XX`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `sb2_jum`,
+                  label: `Baris jumlah bahagian ekuiti`,
+                  answer: `Jumlah Ekuiti Pemegang Syer`,
+                  accept: [`jumlah ekuiti`, `jumlah ekuiti pemegang syer`, `jumlah ekuiti pemilik`],
+                  hint: `J... E... P... S...`,
+                  level: 2
+                },
+                col1: ``,
+                col2: `XXX`,
+                rowClass: `is-total-row`
+              }
+            ]
+          }
+        ]
+      },
+
+      /* ================= BAB 4: KOPERASI ================= */
+      {
+        id: `kop1_pembahagian`,
+        chapterId: `bab4`,
+        chapterTag: `Bab 4 · Koperasi`,
+        shortTitle: `Penyata Pembahagian Keuntungan`,
+        title: `Penyata Pembahagian Keuntungan (Seksyen 57 Akta Koperasi 1993)`,
+        reference: `Akta Koperasi 1993 [Akta 502] · Seksyen 57`,
+        description: `Lengkapkan susunan pembahagian berkanun dan agihan bukan berkanun bagi koperasi.`,
+        examinerNote: `Nota Koperasi: Bezakan Honorarium Lembaga Pengarah dengan Elaun Lembaga Pengarah! Elaun dicaj sebagai BELANJA di Penyata Pendapatan Komprehensif, manakala Honorarium diberi daripada lebihan selepas pembahagian berkanun di Penyata Pembahagian Keuntungan.`,
+        blocks: [
+          {
+            type: `statement`,
+            title: `Penyata Pembahagian Keuntungan bagi tahun berakhir ...`,
+            subtitle: `Mengikut peruntukan Seksyen 57 Akta Koperasi 1993`,
+            columns: [`Butiran`, `RM`, `RM`],
+            rows: [
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop1_ub`,
+                  label: `Untung bersih dari Penyata Pendapatan`,
+                  answer: `Untung Bersih Teraudit`,
+                  accept: [`untung bersih`, `untung bersih teraudit`, `lebihan bersih`],
+                  hint: `U... B... T... (selepas menghapuskira kerugian terkumpul jika ada).`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XX`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop1_hb`,
+                  label: `Tajuk agihan wajib mengikut Akta Koperasi`,
+                  answer: `(-) Pembahagian Berkanun`,
+                  accept: [`pembahagian berkanun`, `agihan berkanun`, `(-) pembahagian berkanun`, `(-) agihan berkanun`, `tolak pembahagian berkanun`],
+                  hint: `(-) P... B... / A... B...`,
+                  level: 1
+                },
+                col1: ``,
+                col2: ``,
+                rowClass: `is-section-row`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop1_rs`,
+                  label: `Kumpulan wang wajib pertama (cth. 13%–25%)`,
+                  answer: `Kumpulan Wang Rizab Statutori`,
+                  accept: [`kumpulan wang rizab statutori`, `kumpulan wang rizab berkanun`, `rizab statutori`, `rizab berkanun`],
+                  hint: `K... W... R... S... (atau Kumpulan Wang Rizab Berkanun).`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: ``
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop1_kwap`,
+                  label: `Kumpulan wang amanah untuk pendidikan (cth. 1% / 2%)`,
+                  answer: `Kumpulan Wang Amanah Pendidikan Koperasi`,
+                  accept: [`kumpulan wang amanah pendidikan koperasi`, `kumpulan wang amanah pendidikan`, `rizab pendidikan`, `amanah pendidikan koperasi`],
+                  hint: `K... W... A... P... K...`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: ``
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop1_kwpk`,
+                  label: `Kumpulan wang amanah untuk pembangunan (cth. 1%)`,
+                  answer: `Kumpulan Wang Amanah Pembangunan Koperasi`,
+                  accept: [`kumpulan wang amanah pembangunan koperasi`, `kumpulan wang amanah pembangunan`, `pembangunan koperasi`, `amanah pembangunan koperasi`],
+                  hint: `K... W... A... P... K... (Pembangunan).`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: `(XX)`
+              },
+              {
+                labelType: `static`,
+                text: `Baki Keuntungan Boleh Agih`,
+                col1: ``,
+                col2: `YY`,
+                rowClass: `is-section-row`
+              },
+              {
+                labelType: `static`,
+                text: `( + ) Untung Terkumpul Awal (jika ada)`,
+                col1: ``,
+                col2: `X`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop1_div`,
+                  label: `Pulangan ke atas modal saham anggota`,
+                  answer: `Dividen Dicadangkan`,
+                  accept: [`dividen`, `dividen dicadangkan`, `dividen atas modal saham`, `dividen anggota`],
+                  hint: `D... D... (kadar % × Modal Saham).`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: ``
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop1_rebat`,
+                  label: `Pulangan kepada anggota berdasarkan urus niaga/belian`,
+                  answer: `Rebat Jualan`,
+                  accept: [`rebat jualan`, `rebat`, `rebat langganan`],
+                  hint: `R... J... (atau Rebat Langganan).`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: ``
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop1_hon`,
+                  label: `Bayaran penghargaan kepada ahli lembaga pengarah`,
+                  answer: `Honorarium Lembaga Pengarah`,
+                  accept: [`honorarium`, `honorarium lembaga pengarah`, `honorarium alp`],
+                  hint: `H... L... P... — diberi hanya selepas pembahagian berkanun.`,
+                  level: 2
+                },
+                col1: `X`,
+                col2: `(XX)`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop1_ut`,
+                  label: `Baki akhir dibawa ke Penyata Kedudukan Kewangan`,
+                  answer: `Untung Terkumpul Akhir`,
+                  accept: [`untung terkumpul`, `untung terkumpul akhir`, `baki untung terkumpul`],
+                  hint: `U... T... A... — dilaporkan di bahagian Rizab dalam PKK.`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XX`,
+                rowClass: `is-total-row`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `kop2_pkk`,
+        chapterId: `bab4`,
+        chapterTag: `Bab 4 · Koperasi`,
+        shortTitle: `PKK Koperasi (Seksyen 59)`,
+        title: `PKK Koperasi: Kumpulan Wang Anggota, Rizab & Liabiliti Semasa`,
+        reference: `Akta Koperasi 1993 · Seksyen 59 & Skema MPM 2021`,
+        description: `Kenal pasti kedudukan tepat Modal Saham, Rizab Berkanun, dan item agihan keuntungan sebagai Liabiliti Semasa.`,
+        examinerNote: `Skema MPM 2021 (Koperasi Kalbu Berhad): Item agihan daripada Penyata Pembahagian Keuntungan yang belum dibayar seperti Pembangunan Koperasi, Dividen Dicadangkan, Rebat Jualan, dan Rizab/Amanah Pendidikan dikelaskan sebagai LIABILITI SEMASA. Hanya Rizab Berkanun/Statutori dan Untung Terkumpul berada di bahagian Rizab!`,
+        blocks: [
+          {
+            type: `statement`,
+            title: `Penyata Kedudukan Kewangan Koperasi pada ... (Petikan Ekuiti & Liabiliti)`,
+            subtitle: `Pengelasan tepat mengikut Skema Peperiksaan MPM`,
+            columns: [`Butiran`, `RM`, `RM`],
+            rows: [
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop2_h1`,
+                  label: `Tajuk ekuiti sumbangan anggota koperasi`,
+                  answer: `Kumpulan Wang Anggota`,
+                  accept: [`kumpulan wang anggota`, `kumpulan wang ahli`],
+                  hint: `K... W... A... (atau Kumpulan Wang Ahli).`,
+                  level: 1
+                },
+                col1: ``,
+                col2: ``,
+                rowClass: `is-section-row`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop2_ms`,
+                  label: `Satu-satunya jenis saham dalam koperasi`,
+                  answer: `Modal Saham`,
+                  accept: [`modal saham`, `modal saham anggota`],
+                  hint: `M... S... — tidak boleh diniagakan di pasaran terbuka; hak mengundi 1 anggota 1 undi.`,
+                  level: 1
+                },
+                col1: ``,
+                col2: `XX`
+              },
+              { labelType: `static`, text: `Rizab`, col1: ``, col2: ``, rowClass: `is-section-row` },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop2_rb`,
+                  label: `Baki awal ditambah pindahan berkanun tahun semasa`,
+                  answer: `Kumpulan Wang Rizab Berkanun`,
+                  accept: [`rizab berkanun`, `rizab statutori`, `kumpulan wang rizab berkanun`, `kumpulan wang rizab statutori`],
+                  hint: `K... W... R... B... (atau Rizab Statutori).`,
+                  level: 1
+                },
+                col1: `XX`,
+                col2: ``
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop2_ut`,
+                  label: `Baki akhir dari Penyata Pembahagian Keuntungan`,
+                  answer: `Untung Terkumpul`,
+                  accept: [`untung terkumpul`, `untung terkumpul akhir`],
+                  hint: `U... T...`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: `XX`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop2_ls_h`,
+                  label: `Bahagian pengelasan dividen, rebat & dana amanah`,
+                  answer: `Liabiliti Semasa`,
+                  accept: [`liabiliti semasa`],
+                  hint: `L... S... — kerana amaun ini wajib dibayar kepada anggota dan pihak berkuasa koperasi.`,
+                  level: 1
+                },
+                col1: ``,
+                col2: ``,
+                rowClass: `is-section-row`
+              },
+              { labelType: `static`, text: `Akaun Belum Bayar`, col1: `X`, col2: `` },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop2_ls1`,
+                  label: `Dividen dan rebat yang diperuntukkan`,
+                  answer: `Dividen Dicadangkan & Rebat Jualan`,
+                  accept: [`dividen dicadangkan`, `rebat jualan`, `dividen dicadangkan & rebat jualan`, `dividen belum bayar & rebat jualan`],
+                  hint: `D... D... & R... J...`,
+                  level: 1
+                },
+                col1: `X`,
+                col2: ``
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `kop2_ls2`,
+                  label: `Dua kumpulan wang amanah yang perlu dibayar kepada SKM/MKM`,
+                  answer: `Amanah Pendidikan & Pembangunan Koperasi`,
+                  accept: [`amanah pendidikan & pembangunan koperasi`, `rizab pendidikan & pembangunan koperasi`, `kumpulan wang amanah pendidikan & pembangunan`, `pendidikan & pembangunan koperasi`],
+                  hint: `A... P... & P... K...`,
+                  level: 2
+                },
+                col1: `X`,
+                col2: `XX`
+              }
+            ]
+          }
+        ]
+      },
+
+      /* ================= BAB 5: ANALISIS KEWANGAN ================= */
+      {
+        id: `ak1_mendatar_menegak`,
+        chapterId: `bab5`,
+        chapterTag: `Bab 5 · Analisis Kewangan`,
+        shortTitle: `Analisis Mendatar & Menegak`,
+        title: `Format & Rumus Analisis Mendatar serta Analisis Menegak`,
+        reference: `MPM 2021 & 2022 · Sukatan 8.2`,
+        description: `Kuasai rumus perbandingan antara tempoh (mendatar) dan penyata saiz biasa / common-size (menegak).`,
+        examinerNote: `Laporan MPM 2021 & 2022: Analisis mendatar membandingkan item merentasi dua tempoh (tahun asas ke tahun semasa) untuk mengira perubahan RM dan % perubahan. Analisis menegak melihat setiap item dalam tempoh yang sama sebagai % daripada jumlah signifikan (Jualan Bersih bagi PPK; Jumlah Aset bagi PKK).`,
+        blocks: [
+          {
+            type: `formula`,
+            title: `Rumus Analisis Mendatar & Analisis Menegak`,
+            subtitle: `Isikan asas pembahagian dan pengiraan perubahan`,
+            cards: [
+              {
+                name: `Analisis Mendatar (Horizontal Analysis)`,
+                fields: [
+                  {
+                    id: `ak1_m_rm`,
+                    label: `Rumus Perubahan Amaun (RM)`,
+                    answer: `Tahun Semasa - Tahun Asas`,
+                    accept: [`tahun semasa - tahun asas`, `tahun semasa - tahun sebelum`, `tahun semasa tolak tahun asas`],
+                    hint: `T... S... - T... A...`,
+                    level: 1
+                  },
+                  {
+                    id: `ak1_m_pct`,
+                    label: `Rumus Peratus Perubahan (%)`,
+                    answer: `(Perubahan / Tahun Asas) x 100%`,
+                    accept: [`(perubahan / tahun asas) x 100%`, `((tahun semasa - tahun asas) / tahun asas) x 100%`, `perubahan / tahun asas x 100%`, `(perubahan / tahun sebelum) x 100%`],
+                    hint: `(Perubahan ÷ T... A...) × 100%`,
+                    level: 1
+                  }
+                ]
+              },
+              {
+                name: `Analisis Menegak (Common-Size Statement)`,
+                fields: [
+                  {
+                    id: `ak1_v_ppk`,
+                    label: `Asas 100% bagi Penyata Pendapatan Komprehensif`,
+                    answer: `Jualan Bersih`,
+                    accept: [`jualan`, `jualan bersih`, `jumlah jualan`],
+                    hint: `Semua item dalam PPK dibahagikan dengan J... B...`,
+                    level: 1
+                  },
+                  {
+                    id: `ak1_v_pkk`,
+                    label: `Asas 100% bagi Penyata Kedudukan Kewangan`,
+                    answer: `Jumlah Aset`,
+                    accept: [`jumlah aset`, `jumlah aset / jumlah ekuiti dan liabiliti`, `jumlah ekuiti dan liabiliti`],
+                    hint: `Semua item aset/liabiliti/ekuiti dibahagikan dengan J... A...`,
+                    level: 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            type: `statement`,
+            title: `Struktur Lajur Jadual Analisis Mendatar`,
+            subtitle: `Susunan lajur apabila diminta menyediakan analisis mendatar dalam peperiksaan`,
+            columns: [`Butiran Penyata`, `Tahun Asas (RM)`, `Tahun Semasa (RM)`, `Perubahan (RM)`, `Peratus (%)`],
+            rows: [
+              {
+                labelType: `static`,
+                text: `Contoh: Jualan Bersih`,
+                col1: `100,000`,
+                col2: `125,000`,
+                col3: `+25,000`,
+                col4: `+25.0%`
+              },
+              {
+                labelType: `blank`,
+                blank: {
+                  id: `ak1_tbl_ex`,
+                  label: `Jika item meningkat dari RM80,000 kepada RM60,000, apakah nilai Perubahan (RM)?`,
+                  answer: `-20,000`,
+                  accept: [`-20,000`, `-20000`, `(20,000)`, `(20000)`],
+                  hint: `Tahun Semasa (60,000) - Tahun Asas (80,000) = negatif 20,000.`,
+                  level: 2
+                },
+                col1: `80,000`,
+                col2: `60,000`,
+                col3: `...`,
+                col4: `-25.0%`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `ak2_nisbah_1`,
+        chapterId: `bab5`,
+        chapterTag: `Bab 5 · Analisis Kewangan`,
+        shortTitle: `Rumus Nisbah Kecairan, Keumpilan & Aktiviti`,
+        title: `Rumus Analisis Nisbah — Kecairan, Keumpilan & Aktiviti`,
+        reference: `Rumus Perakaunan STPM 948 · Halaman 37–38`,
+        description: `Hafal rumus tepat mengikut lampiran Rumus Perakaunan STPM beserta unit ukuran masing-masing.`,
+        examinerNote: `Laporan MPM 2022: Calon mesti MELABEL kumpulan nisbah (Kecairan, Keumpilan, Aktiviti, Keberuntungan) dalam jawapan ulasan. Bagi Nisbah Cepat, pastikan tolak Inventori DAN Belanja Prabayar daripada Aset Semasa.`,
+        blocks: [
+          {
+            type: `formula`,
+            title: `Kumpulan 1: Nisbah Kecairan`,
+            subtitle: `Mengukur keupayaan menjelaskan hutang jangka pendek`,
+            cards: [
+              {
+                name: `1. Nisbah Semasa`,
+                fields: [
+                  {
+                    id: `ak2_ns`,
+                    label: `Rumus Nisbah Semasa (unit: ... : 1)`,
+                    answer: `Aset Semasa / Liabiliti Semasa`,
+                    accept: [`aset semasa / liabiliti semasa`, `aset semasa bahagi liabiliti semasa`],
+                    hint: `A... S... ÷ L... S...`,
+                    level: 1
+                  }
+                ]
+              },
+              {
+                name: `2. Nisbah Cepat (Ujian Asid)`,
+                fields: [
+                  {
+                    id: `ak2_nc`,
+                    label: `Rumus Nisbah Cepat (unit: ... : 1)`,
+                    answer: `(Aset Semasa - Inventori - Belanja Prabayar) / Liabiliti Semasa`,
+                    accept: [`(aset semasa - inventori - belanja prabayar) / liabiliti semasa`, `(aset semasa - inventori - belanja bayar dahulu) / liabiliti semasa`, `(aset semasa - inventori) / liabiliti semasa`],
+                    hint: `(Aset Semasa - I... - B... P...) ÷ Liabiliti Semasa`,
+                    level: 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            type: `formula`,
+            title: `Kumpulan 2: Nisbah Keumpilan (Leveraj)`,
+            subtitle: `Mengukur tahap pembiayaan hutang berbanding aset dan ekuiti`,
+            cards: [
+              {
+                name: `3. Nisbah Hutang atas Aset`,
+                fields: [
+                  {
+                    id: `ak2_ha`,
+                    label: `Rumus Nisbah Hutang atas Aset`,
+                    answer: `Jumlah Liabiliti / Jumlah Aset`,
+                    accept: [`jumlah liabiliti / jumlah aset`, `(jumlah liabiliti / jumlah aset) x 100%`],
+                    hint: `J... L... ÷ J... A...`,
+                    level: 1
+                  }
+                ]
+              },
+              {
+                name: `4. Nisbah Hutang atas Ekuiti`,
+                fields: [
+                  {
+                    id: `ak2_he`,
+                    label: `Rumus Nisbah Hutang atas Ekuiti`,
+                    answer: `Jumlah Liabiliti / Jumlah Ekuiti`,
+                    accept: [`jumlah liabiliti / jumlah ekuiti`, `jumlah liabiliti / (syer keutamaan + syer ekuiti + rizab)`, `jumlah liabiliti / ekuiti`],
+                    hint: `J... L... ÷ (Syer Keutamaan + Syer Ekuiti + Rizab) atau Jumlah Ekuiti.`,
+                    level: 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            type: `formula`,
+            title: `Kumpulan 3: Nisbah Aktiviti / Kecekapan`,
+            subtitle: `Mengukur kecekapan pengurusan inventori dan akaun belum terima`,
+            cards: [
+              {
+                name: `5. Pusing Ganti Inventori (unit: kali)`,
+                fields: [
+                  {
+                    id: `ak2_pgi`,
+                    label: `Rumus Pusing Ganti Inventori`,
+                    answer: `Kos Jualan / Purata Inventori`,
+                    accept: [`kos jualan / purata inventori`, `kos barang dijual / purata inventori`, `kos jualan / inventori purata`],
+                    hint: `K... J... ÷ P... I... (di mana Purata Inventori = (Awal + Akhir)/2).`,
+                    level: 1
+                  }
+                ]
+              },
+              {
+                name: `6. Pusing Ganti Belum Terima (unit: kali)`,
+                fields: [
+                  {
+                    id: `ak2_pgbt`,
+                    label: `Rumus Pusing Ganti Belum Terima`,
+                    answer: `Jualan Kredit Bersih / Purata Akaun Belum Terima`,
+                    accept: [`jualan kredit bersih / purata akaun belum terima`, `jualan kredit / purata akaun belum terima`, `jualan kredit bersih / purata abt`, `jualan kredit / purata abt`],
+                    hint: `J... K... B... ÷ P... A... B... T...`,
+                    level: 1
+                  }
+                ]
+              },
+              {
+                name: `7. Tempoh Kutipan Belum Terima (unit: hari)`,
+                fields: [
+                  {
+                    id: `ak2_tkbt`,
+                    label: `Rumus Tempoh Kutipan Belum Terima`,
+                    answer: `(Purata Akaun Belum Terima / Jualan Kredit Bersih) x 365 hari`,
+                    accept: [`(purata akaun belum terima / jualan kredit bersih) x 365`, `(purata akaun belum terima / jualan kredit bersih) x 365 hari`, `365 / pusing ganti belum terima`, `(purata abt / jualan kredit) x 365`, `(purata abt / jualan kredit bersih) x 365 hari`],
+                    hint: `(Purata ABT ÷ Jualan Kredit Bersih) × 365 hari (atau 365 ÷ Pusing Ganti ABT).`,
+                    level: 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `ak3_nisbah_2`,
+        chapterId: `bab5`,
+        chapterTag: `Bab 5 · Analisis Kewangan`,
+        shortTitle: `Rumus Nisbah Keberuntungan & Pelaburan`,
+        title: `Rumus Analisis Nisbah — Keberuntungan & Pulangan Pelaburan`,
+        reference: `Rumus Perakaunan STPM 948 · Sukatan 8.2`,
+        description: `Hafal rumus margin keuntungan, ROA, Perolehan Sesyer (EPS), dan Pulangan atas Ekuiti (ROE) serta batasan analisis.`,
+        examinerNote: `Sukatan 8.2(b): Bagi penghitungan EPS, tiada terbitan syer baharu dalam tahun semasa dan bilangan syer ekuiti adalah sama. Ingat 5 batasan analisis kewangan: data sejarah, faktor kualitatif, kepelbagaian perniagaan, kaedah perakaunan berbeza, dan kesan inflasi.`,
+        blocks: [
+          {
+            type: `formula`,
+            title: `Kumpulan 4: Nisbah Keberuntungan`,
+            subtitle: `Mengukur keupayaan syarikat menjana keuntungan`,
+            cards: [
+              {
+                name: `1. Margin Untung Kasar (unit: %)`,
+                fields: [
+                  {
+                    id: `ak3_muk`,
+                    label: `Rumus Margin Untung Kasar`,
+                    answer: `(Untung Kasar / Jualan Bersih) x 100%`,
+                    accept: [`(untung kasar / jualan bersih) x 100%`, `(untung kasar / jualan) x 100%`, `untung kasar / jualan bersih x 100%`],
+                    hint: `(U... K... ÷ J... B...) × 100%`,
+                    level: 1
+                  }
+                ]
+              },
+              {
+                name: `2. Margin Untung Bersih (unit: %)`,
+                fields: [
+                  {
+                    id: `ak3_mub`,
+                    label: `Rumus Margin Untung Bersih`,
+                    answer: `(Untung Bersih / Jualan Bersih) x 100%`,
+                    accept: [`(untung bersih / jualan bersih) x 100%`, `(untung bersih / jualan) x 100%`, `untung bersih / jualan bersih x 100%`],
+                    hint: `(U... B... ÷ J... B...) × 100%`,
+                    level: 1
+                  }
+                ]
+              },
+              {
+                name: `3. Pulangan atas Aset / ROA (unit: %)`,
+                fields: [
+                  {
+                    id: `ak3_roa`,
+                    label: `Rumus Pulangan atas Aset (ROA)`,
+                    answer: `(Untung Bersih / Purata Jumlah Aset) x 100%`,
+                    accept: [`(untung bersih / purata jumlah aset) x 100%`, `(untung bersih / jumlah aset) x 100%`, `untung bersih / purata jumlah aset x 100%`],
+                    hint: `(U... B... ÷ P... J... A...) × 100%`,
+                    level: 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            type: `formula`,
+            title: `Kumpulan 5: Nisbah Pulangan Pelaburan`,
+            subtitle: `Mengukur pulangan kepada pemegang syer ekuiti`,
+            cards: [
+              {
+                name: `4. Perolehan Sesyer / EPS (unit: RM / sen)`,
+                fields: [
+                  {
+                    id: `ak3_eps`,
+                    label: `Rumus Perolehan Sesyer (EPS)`,
+                    answer: `(Untung Bersih Selepas Cukai - Dividen Syer Keutamaan) / Bilangan Syer Ekuiti`,
+                    accept: [`(untung bersih - dividen syer keutamaan) / bilangan syer ekuiti`, `(untung bersih selepas cukai - dividen syer keutamaan) / bilangan syer ekuiti`, `(untung bersih - dividen keutamaan) / bilangan syer ekuiti`],
+                    hint: `(Untung Bersih Selepas Cukai - D... S... K...) ÷ Bilangan Syer Ekuiti.`,
+                    level: 1
+                  }
+                ]
+              },
+              {
+                name: `5. Pulangan atas Ekuiti / ROE (unit: %)`,
+                fields: [
+                  {
+                    id: `ak3_roe`,
+                    label: `Rumus Pulangan atas Ekuiti (ROE)`,
+                    answer: `(Untung Bersih Selepas Cukai - Dividen Syer Keutamaan) / Purata Ekuiti Pemegang Syer Ekuiti x 100%`,
+                    accept: [`(untung bersih - dividen syer keutamaan) / purata ekuiti pemegang syer ekuiti x 100%`, `(untung bersih selepas cukai - dividen syer keutamaan) / purata ekuiti pemegang syer ekuiti x 100%`, `(untung bersih / jumlah ekuiti) x 100%`, `(untung bersih / purata ekuiti) x 100%`, `(untung bersih - dividen keutamaan) / purata ekuiti x 100%`],
+                    hint: `(Untung Bersih Selepas Cukai - Dividen Syer Keutamaan) ÷ Purata Ekuiti Pemegang Syer Ekuiti × 100%.`,
+                    level: 1
+                  }
+                ]
+              },
+              {
+                name: `Batasan Analisis Kewangan`,
+                fields: [
+                  {
+                    id: `ak3_bat`,
+                    label: `Nyatakan dua batasan utama analisis penyata kewangan`,
+                    answer: `Data sejarah dan kesan inflasi`,
+                    accept: [`data sejarah`, `kesan inflasi`, `faktor kualitatif`, `kaedah perakaunan berbeza`, `kepelbagaian perniagaan`, `data sejarah dan kesan inflasi`, `berasaskan data sejarah`],
+                    hint: `Contoh diterima: Berasaskan data sejarah, Kesan inflasi, Faktor kualitatif diabaikan, Kaedah perakaunan berbeza.`,
+                    level: 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* ================= STATE ================= */
+    let appState = {
+      activeFormatId: `p1_ppur`,
+      difficulty: `tahap1`,
+      autoCheck: true,
+      answers: {},
+      statuses: {},
+      hintsOpen: {}
+    };
+
+    /* ================= HELPERS ================= */
+    function escapeHtml(str) {
+      if (typeof str !== `string`) return ``;
+      return str
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function normalizeText(raw) {
+      if (typeof raw !== `string`) return ``;
+      let s = raw.toLowerCase().trim();
+      s = s.replace(/[×*]/g, `x`);
+      s = s.replace(/÷/g, `/`);
+      s = s.replace(/[−–—]/g, `-`);
+      s = s.replace(/\s+/g, ` `);
+      s = s.replace(/\s*([\/+\-=])\s*/g, ` $1 `);
+      s = s.replace(/\(\s+/g, `(`).replace(/\s+\)/g, `)`);
+      s = s.replace(/\s+/g, ` `).trim();
+      return s;
+    }
+
+    function isAnswerMatch(userInput, blank) {
+      const normUser = normalizeText(userInput);
+      if (!normUser) return false;
+      const candidates = [blank.answer].concat(blank.accept || []);
+      for (let i = 0; i < candidates.length; i++) {
+        const normTarget = normalizeText(candidates[i]);
+        if (normUser === normTarget) return true;
+        const strippedUser = normUser.replace(/[().,]/g, ``).replace(/\s+/g, ` `).trim();
+        const strippedTarget = normTarget.replace(/[().,]/g, ``).replace(/\s+/g, ` `).trim();
+        if (strippedUser && strippedUser === strippedTarget) return true;
+      }
+      return false;
+    }
+
+    function getFormatBlanks(format, difficulty) {
+      const targetLevel = difficulty === `tahap1` ? 1 : 2;
+      const list = [];
+      for (let b = 0; b < format.blocks.length; b++) {
+        const block = format.blocks[b];
+        if (block.type === `statement`) {
+          for (let r = 0; r < block.rows.length; r++) {
+            const row = block.rows[r];
+            if (row.signBlank && row.signBlank.level <= targetLevel) list.push(row.signBlank);
+            if (row.blank && row.blank.level <= targetLevel) list.push(row.blank);
+          }
+        } else if (block.type === `t-account`) {
+          for (let d = 0; d < block.debit.length; d++) {
+            if (block.debit[d].blank && block.debit[d].blank.level <= targetLevel) list.push(block.debit[d].blank);
+          }
+          for (let k = 0; k < block.credit.length; k++) {
+            if (block.credit[k].blank && block.credit[k].blank.level <= targetLevel) list.push(block.credit[k].blank);
+          }
+        } else if (block.type === `journal`) {
+          for (let e = 0; e < block.entries.length; e++) {
+            const ent = block.entries[e];
+            if (ent.debit && ent.debit.level <= targetLevel) list.push(ent.debit);
+            if (ent.credit && ent.credit.level <= targetLevel) list.push(ent.credit);
+          }
+        } else if (block.type === `formula`) {
+          for (let c = 0; c < block.cards.length; c++) {
+            const card = block.cards[c];
+            for (let f = 0; f < card.fields.length; f++) {
+              if (card.fields[f].level <= targetLevel) list.push(card.fields[f]);
+            }
+          }
+        }
+      }
+      return list;
+    }
+
+    function getFormatStats(formatId) {
+      const fmt = FORMATS.find(function (f) { return f.id === formatId; });
+      if (!fmt) return { total: 0, correct: 0, wrong: 0, revealed: 0, pct: 0 };
+      const blanks = getFormatBlanks(fmt, appState.difficulty);
+      const stMap = appState.statuses[formatId] || {};
+      let correct = 0;
+      let wrong = 0;
+      let revealed = 0;
+      for (let i = 0; i < blanks.length; i++) {
+        const st = stMap[blanks[i].id];
+        if (st === `correct`) correct++;
+        else if (st === `wrong`) wrong++;
+        else if (st === `revealed`) revealed++;
+      }
+      const pct = blanks.length > 0 ? Math.round((correct / blanks.length) * 100) : 0;
+      return { total: blanks.length, correct: correct, wrong: wrong, revealed: revealed, pct: pct };
+    }
+
+    function getChapterStats(chapterId) {
+      let total = 0;
+      let correct = 0;
+      for (let i = 0; i < FORMATS.length; i++) {
+        if (FORMATS[i].chapterId === chapterId) {
+          const s = getFormatStats(FORMATS[i].id);
+          total += s.total;
+          correct += s.correct;
+        }
+      }
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      return { total: total, correct: correct, pct: pct };
+    }
+
+    function getOverallStats() {
+      let total = 0;
+      let correct = 0;
+      for (let i = 0; i < FORMATS.length; i++) {
+        const s = getFormatStats(FORMATS[i].id);
+        total += s.total;
+        correct += s.correct;
+      }
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      return { total: total, correct: correct, pct: pct };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore transient shim errors */
+        }
+      }
+    }
+
+    /* ================= RENDERING ================= */
+    function renderBlankHtml(formatId, blank, extraClass) {
+      const targetLevel = appState.difficulty === `tahap1` ? 1 : 2;
+      if (blank.level > targetLevel) {
+        return `<div class="blank-field">
+          <span class="blank-label">${escapeHtml(blank.label)}</span>
+          <span class="scaffold-text">${escapeHtml(blank.answer)}</span>
+        </div>`;
+      }
+
+      const ansMap = appState.answers[formatId] || {};
+      const stMap = appState.statuses[formatId] || {};
+      const hintMap = appState.hintsOpen[formatId] || {};
+      const val = ansMap[blank.id] || ``;
+      const st = stMap[blank.id] || ``;
+      const isHintOpen = !!hintMap[blank.id];
+
+      let stateClass = ``;
+      if (st === `correct`) stateClass = `is-correct`;
+      else if (st === `wrong`) stateClass = `is-wrong`;
+      else if (st === `revealed`) stateClass = `is-revealed`;
+
+      const sizeClass = blank.size === `sm` ? `size-sm` : (blank.size === `md` ? `size-md` : ``);
+      const inputId = `inp-${formatId}-${blank.id}`;
+
+      let statusHtml = ``;
+      if (st === `correct`) {
+        statusHtml = `<div class="blank-status is-correct">✓ Tepat (${escapeHtml(blank.answer)})</div>`;
+      } else if (st === `wrong`) {
+        const msg = val.trim() ? `Belum tepat — semak ejaan atau klik ?` : `Belum diisi`;
+        statusHtml = `<div class="blank-status is-wrong">
+          <span>✕ ${msg}</span>
+          <button type="button" class="reveal-inline-btn" onclick="revealSingleBlank('${formatId}', '${blank.id}')">Tunjuk jawapan</button>
+        </div>`;
+      } else if (st === `revealed`) {
+        statusHtml = `<div class="blank-status is-revealed">Jawapan didedahkan (cuba taip semula sendiri untuk markah penuh)</div>`;
+      }
+
+      const hintHtml = isHintOpen
+        ? `<div class="hint-box"><strong>Petunjuk:</strong> ${escapeHtml(blank.hint)}</div>`
+        : ``;
+
+      return `<div class="blank-field ${extraClass || ``}">
+        <label class="blank-label" for="${inputId}">${escapeHtml(blank.label)}</label>
+        <div class="blank-input-row">
+          <input
+            type="text"
+            id="${inputId}"
+            class="drill-input ${sizeClass} ${stateClass}"
+            data-format="${formatId}"
+            data-blank="${blank.id}"
+            value="${escapeHtml(val)}"
+            autocomplete="off"
+            spellcheck="false"
+            oninput="handleBlankInput('${formatId}', '${blank.id}', this.value)"
+            onblur="handleBlankBlur('${formatId}', '${blank.id}')"
+            onkeydown="handleBlankKeydown(event, '${formatId}', '${blank.id}')"
+          />
+          <button
+            type="button"
+            class="hint-btn"
+            aria-label="Petunjuk untuk ${escapeHtml(blank.label)}"
+            title="Petunjuk"
+            onclick="toggleHint('${formatId}', '${blank.id}')"
+          >?</button>
+        </div>
+        ${statusHtml}
+        ${hintHtml}
+      </div>`;
+    }
+
+    function renderLedgerBlocks(fmt) {
+      let html = ``;
+      for (let b = 0; b < fmt.blocks.length; b++) {
+        const block = fmt.blocks[b];
+        html += `<div class="ledger-block">
+          <div class="block-head">
+            <h3>${escapeHtml(block.title)}</h3>
+            <span class="block-subtitle">${escapeHtml(block.subtitle || ``)}</span>
+          </div>`;
+
+        if (block.type === `statement`) {
+          html += `<div class="statement-table-wrap"><table class="ledger-table"><thead><tr>`;
+          for (let c = 0; c < block.columns.length; c++) {
+            const cls = c > 0 ? ` class="col-num"` : ``;
+            html += `<th${cls}>${escapeHtml(block.columns[c])}</th>`;
+          }
+          html += `</tr></thead><tbody>`;
+          for (let r = 0; r < block.rows.length; r++) {
+            const row = block.rows[r];
+            const rowCls = row.rowClass ? ` class="${row.rowClass}"` : ``;
+            html += `<tr${rowCls}><td>`;
+            if (row.labelType === `static`) {
+              html += escapeHtml(row.text);
+            } else if (row.labelType === `blank`) {
+              html += renderBlankHtml(fmt.id, row.blank, ``);
+            } else if (row.labelType === `inline_sign`) {
+              html += `<div class="inline-row-flex">
+                <div style="flex: 0 0 110px;">${renderBlankHtml(fmt.id, row.signBlank, ``)}</div>
+                <div style="flex: 1 1 220px;">${renderBlankHtml(fmt.id, row.blank, ``)}</div>
+              </div>`;
+            }
+            html += `</td>`;
+            if (block.columns.length === 3) {
+              html += `<td class="col-num">${escapeHtml(row.col1 || ``)}</td>
+                       <td class="col-num">${escapeHtml(row.col2 || ``)}</td>`;
+            } else if (block.columns.length === 5) {
+              html += `<td class="col-num">${escapeHtml(row.col1 || ``)}</td>
+                       <td class="col-num">${escapeHtml(row.col2 || ``)}</td>
+                       <td class="col-num">${escapeHtml(row.col3 || ``)}</td>
+                       <td class="col-num">${escapeHtml(row.col4 || ``)}</td>`;
+            }
+            html += `</tr>`;
+          }
+          html += `</tbody></table></div>`;
+        } else if (block.type === `t-account`) {
+          html += `<div class="t-account-wrap">
+            <div class="t-account-banner">${escapeHtml(block.accountName)}</div>
+            <div class="t-account-grid">
+              <div class="t-side t-side-debit">
+                <div class="t-side-head"><span>Debit (⊖)</span><span>RM</span></div>
+                <div class="t-entry-list">`;
+          for (let d = 0; d < block.debit.length; d++) {
+            const item = block.debit[d];
+            html += `<div class="t-entry-row">
+              <div style="flex: 1 1 auto;">${renderBlankHtml(fmt.id, item.blank, ``)}</div>
+              <span class="t-entry-amt">${escapeHtml(item.amt)}</span>
+            </div>`;
+          }
+          html += `</div></div>
+              <div class="t-side">
+                <div class="t-side-head"><span>Kredit (⊕)</span><span>RM</span></div>
+                <div class="t-entry-list">`;
+          for (let k = 0; k < block.credit.length; k++) {
+            const item = block.credit[k];
+            html += `<div class="t-entry-row">
+              <div style="flex: 1 1 auto;">${renderBlankHtml(fmt.id, item.blank, ``)}</div>
+              <span class="t-entry-amt">${escapeHtml(item.amt)}</span>
+            </div>`;
+          }
+          html += `</div></div></div></div>`;
+        } else if (block.type === `journal`) {
+          html += `<div class="statement-table-wrap"><table class="ledger-table">
+            <thead><tr>
+              <th style="width: 34%;">Urus Niaga / Situasi</th>
+              <th style="width: 33%;">Akaun Debit (Dt)</th>
+              <th style="width: 33%;">Akaun Kredit (Kt)</th>
+            </tr></thead><tbody>`;
+          for (let e = 0; e < block.entries.length; e++) {
+            const ent = block.entries[e];
+            html += `<tr>
+              <td>
+                <div style="font-weight: 600; margin-bottom: 4px;">${escapeHtml(ent.situation)}</div>
+                <div style="font-size: 0.8rem; color: var(--on-surface-variant);">${escapeHtml(ent.note)}</div>
+              </td>
+              <td>${renderBlankHtml(fmt.id, ent.debit, ``)}</td>
+              <td>${renderBlankHtml(fmt.id, ent.credit, ``)}</td>
+            </tr>`;
+          }
+          html += `</tbody></table></div>`;
+        } else if (block.type === `formula`) {
+          html += `<div class="formula-grid">`;
+          for (let c = 0; c < block.cards.length; c++) {
+            const card = block.cards[c];
+            html += `<div class="formula-card">
+              <h4 class="formula-name">${escapeHtml(card.name)}</h4>`;
+            for (let f = 0; f < card.fields.length; f++) {
+              html += `<div class="formula-row">${renderBlankHtml(fmt.id, card.fields[f], ``)}</div>`;
+            }
+            html += `</div>`;
+          }
+          html += `</div>`;
+        }
+
+        html += `</div>`;
+      }
+      return html;
+    }
+
+    function renderNavigation() {
+      const navEl = document.getElementById(`chapter-nav`);
+      if (!navEl) return;
+      let html = ``;
+      for (let c = 0; c < CHAPTERS.length; c++) {
+        const ch = CHAPTERS[c];
+        const chStats = getChapterStats(ch.id);
+        const pctCls = chStats.pct === 100 && chStats.total > 0 ? ` is-complete` : ``;
+        html += `<div class="chapter-group">
+          <button type="button" class="chapter-header" onclick="selectChapterFirstFormat('${ch.id}')">
+            <span class="chapter-name">${escapeHtml(ch.title)}</span>
+            <span class="chapter-pct${pctCls}">${chStats.pct}%</span>
+          </button>
+          <div class="format-sublist">`;
+        for (let f = 0; f < FORMATS.length; f++) {
+          const fmt = FORMATS[f];
+          if (fmt.chapterId !== ch.id) continue;
+          const fs = getFormatStats(fmt.id);
+          const activeCls = fmt.id === appState.activeFormatId ? ` is-active` : ``;
+          html += `<button type="button" class="format-btn${activeCls}" onclick="selectFormat('${fmt.id}')">
+            <span>${escapeHtml(fmt.shortTitle)}</span>
+            <span class="format-mini-stat">${fs.correct}/${fs.total}</span>
+          </button>`;
+        }
+        html += `</div></div>`;
+      }
+      navEl.innerHTML = html;
+    }
+
+    function renderKpisAndSummary() {
+      const overall = getOverallStats();
+      const fmt = FORMATS.find(function (f) { return f.id === appState.activeFormatId; }) || FORMATS[0];
+      const ch = CHAPTERS.find(function (c) { return c.id === fmt.chapterId; }) || CHAPTERS[0];
+      const chStats = getChapterStats(ch.id);
+      const fmtStats = getFormatStats(fmt.id);
+
+      const elOp = document.getElementById(`kpi-overall-pct`);
+      const elOd = document.getElementById(`kpi-overall-detail`);
+      const elOb = document.getElementById(`kpi-overall-bar`);
+      if (elOp) elOp.textContent = `${overall.pct}%`;
+      if (elOd) elOd.textContent = `${overall.correct} / ${overall.total} tempat kosong tepat`;
+      if (elOb) {
+        elOb.style.width = `${overall.pct}%`;
+        elOb.classList.toggle(`is-complete`, overall.pct === 100 && overall.total > 0);
+      }
+
+      const elCl = document.getElementById(`kpi-chapter-label`);
+      const elCp = document.getElementById(`kpi-chapter-pct`);
+      const elCd = document.getElementById(`kpi-chapter-detail`);
+      const elCb = document.getElementById(`kpi-chapter-bar`);
+      if (elCl) elCl.textContent = ch.title;
+      if (elCp) elCp.textContent = `${chStats.pct}%`;
+      if (elCd) elCd.textContent = `${chStats.correct} / ${chStats.total} tempat kosong tepat`;
+      if (elCb) {
+        elCb.style.width = `${chStats.pct}%`;
+        elCb.classList.toggle(`is-complete`, chStats.pct === 100 && chStats.total > 0);
+      }
+
+      const elFp = document.getElementById(`kpi-format-pct`);
+      const elFd = document.getElementById(`kpi-format-detail`);
+      const elFb = document.getElementById(`kpi-format-bar`);
+      if (elFp) elFp.textContent = `${fmtStats.pct}%`;
+      if (elFd) elFd.textContent = `${fmtStats.correct} / ${fmtStats.total} tempat kosong tepat`;
+      if (elFb) {
+        elFb.style.width = `${fmtStats.pct}%`;
+        elFb.classList.toggle(`is-complete`, fmtStats.pct === 100 && fmtStats.total > 0);
+      }
+
+      const btn1 = document.getElementById(`btn-level-1`);
+      const btn2 = document.getElementById(`btn-level-2`);
+      if (btn1) btn1.classList.toggle(`is-active`, appState.difficulty === `tahap1`);
+      if (btn2) btn2.classList.toggle(`is-active`, appState.difficulty === `tahap2`);
+
+      const btnAuto = document.getElementById(`btn-autocheck`);
+      if (btnAuto) {
+        btnAuto.setAttribute(`aria-pressed`, appState.autoCheck ? `true` : `false`);
+        btnAuto.textContent = appState.autoCheck ? `Aktif` : `Manual`;
+      }
+
+      /* Render Mastery Overview Bars */
+      const barsEl = document.getElementById(`mastery-bars`);
+      if (barsEl) {
+        let bHtml = ``;
+        for (let c = 0; c < CHAPTERS.length; c++) {
+          const itemCh = CHAPTERS[c];
+          const s = getChapterStats(itemCh.id);
+          const completeCls = s.pct === 100 && s.total > 0 ? ` is-complete` : ``;
+          bHtml += `<div class="mastery-item">
+            <div class="mastery-item-head">
+              <span>${escapeHtml(itemCh.title)}</span>
+              <span>${s.pct}%</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill${completeCls}" style="width: ${s.pct}%;"></div>
+            </div>
+            <span style="font-size: 0.75rem; color: var(--on-surface-variant);">${s.correct} daripada ${s.total} tepat</span>
+          </div>`;
+        }
+        barsEl.innerHTML = bHtml;
+      }
+    }
+
+    function renderActiveSheet() {
+      const idx = FORMATS.findIndex(function (f) { return f.id === appState.activeFormatId; });
+      const fmtIndex = idx >= 0 ? idx : 0;
+      const fmt = FORMATS[fmtIndex];
+      appState.activeFormatId = fmt.id;
+
+      const elTag = document.getElementById(`sheet-chapter-tag`);
+      const elRef = document.getElementById(`sheet-ref-text`);
+      const elTitle = document.getElementById(`sheet-title`);
+      const elDesc = document.getElementById(`sheet-desc`);
+      const elNote = document.getElementById(`examiner-note-text`);
+      const elCanvas = document.getElementById(`ledger-canvas`);
+      const elCounter = document.getElementById(`format-counter-label`);
+      const btnPrev = document.getElementById(`btn-prev-format`);
+      const btnNext = document.getElementById(`btn-next-format`);
+
+      if (elTag) elTag.textContent = fmt.chapterTag;
+      if (elRef) elRef.textContent = fmt.reference;
+      if (elTitle) elTitle.textContent = fmt.title;
+      if (elDesc) elDesc.textContent = fmt.description;
+      if (elNote) elNote.textContent = fmt.examinerNote;
+      if (elCanvas) elCanvas.innerHTML = renderLedgerBlocks(fmt);
+      if (elCounter) elCounter.textContent = `Format ${fmtIndex + 1} daripada ${FORMATS.length}`;
+      if (btnPrev) btnPrev.disabled = fmtIndex === 0;
+      if (btnNext) btnNext.disabled = fmtIndex === FORMATS.length - 1;
+
+      updateBannerState(fmt.id);
+    }
+
+    function updateBannerState(formatId) {
+      const stats = getFormatStats(formatId);
+      const banner = document.getElementById(`sheet-banner`);
+      const bannerText = document.getElementById(`sheet-banner-text`);
+      const bannerScore = document.getElementById(`sheet-banner-score`);
+      if (!banner || !bannerText || !bannerScore) return;
+
+      bannerScore.textContent = `${stats.correct} / ${stats.total} Betul (${stats.pct}%)`;
+      banner.classList.remove(`is-success`, `is-warning`);
+
+      if (stats.total > 0 && stats.correct === stats.total) {
+        banner.classList.add(`is-success`);
+        bannerText.innerHTML = `Cemerlang! Semua tempat kosong dalam format ini telah dikuasai sepenuhnya.`;
+      } else if (stats.wrong > 0) {
+        banner.classList.add(`is-warning`);
+        bannerText.innerHTML = `Terdapat <strong>${stats.wrong}</strong> jawapan belum tepat. Klik <strong>?</strong> untuk petunjuk atau semak semula istilah perakaunan.`;
+      } else {
+        bannerText.innerHTML = `Isi tempat kosong di bawah dan tekan <strong>Enter</strong> untuk semakan pantas serta-merta.`;
+      }
+    }
+
+    function renderAll() {
+      renderNavigation();
+      renderActiveSheet();
+      renderKpisAndSummary();
+    }
+
+    /* ================= INTERACTIONS ================= */
+    function selectFormat(formatId) {
+      appState.activeFormatId = formatId;
+      disarmResetButtons();
+      renderAll();
+      persistState();
+    }
+
+    function selectChapterFirstFormat(chapterId) {
+      const first = FORMATS.find(function (f) { return f.chapterId === chapterId; });
+      if (first) selectFormat(first.id);
+    }
+
+    function stepFormat(delta) {
+      const idx = FORMATS.findIndex(function (f) { return f.id === appState.activeFormatId; });
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < FORMATS.length) {
+        selectFormat(FORMATS[nextIdx].id);
+      }
+    }
+
+    function setDifficulty(level) {
+      appState.difficulty = level;
+      disarmResetButtons();
+      renderAll();
+      persistState();
+    }
+
+    function toggleAutoCheck() {
+      appState.autoCheck = !appState.autoCheck;
+      renderKpisAndSummary();
+      persistState();
+    }
+
+    function findBlankDef(formatId, blankId) {
+      const fmt = FORMATS.find(function (f) { return f.id === formatId; });
+      if (!fmt) return null;
+      const allBlanks = getFormatBlanks(fmt, `tahap2`);
+      return allBlanks.find(function (b) { return b.id === blankId; }) || null;
+    }
+
+    function handleBlankInput(formatId, blankId, value) {
+      if (!appState.answers[formatId]) appState.answers[formatId] = {};
+      appState.answers[formatId][blankId] = value;
+
+      if (appState.statuses[formatId] && appState.statuses[formatId][blankId]) {
+        delete appState.statuses[formatId][blankId];
+        const inp = document.getElementById(`inp-${formatId}-${blankId}`);
+        if (inp) inp.classList.remove(`is-correct`, `is-wrong`, `is-revealed`);
+      }
+      persistState();
+    }
+
+    function gradeSingleBlank(formatId, blankId, allowEmptyWrong) {
+      const blank = findBlankDef(formatId, blankId);
+      if (!blank) return;
+      const val = (appState.answers[formatId] && appState.answers[formatId][blankId]) || ``;
+      if (!val.trim() && !allowEmptyWrong) return;
+
+      if (!appState.statuses[formatId]) appState.statuses[formatId] = {};
+      if (isAnswerMatch(val, blank)) {
+        appState.statuses[formatId][blankId] = `correct`;
+      } else {
+        appState.statuses[formatId][blankId] = `wrong`;
+      }
+    }
+
+    function handleBlankBlur(formatId, blankId) {
+      if (!appState.autoCheck) return;
+      const val = (appState.answers[formatId] && appState.answers[formatId][blankId]) || ``;
+      if (!val.trim()) return;
+      gradeSingleBlank(formatId, blankId, false);
+      renderNavigation();
+      renderKpisAndSummary();
+      updateBannerState(formatId);
+      refreshSingleBlankDom(formatId, blankId);
+      persistState();
+    }
+
+    function handleBlankKeydown(event, formatId, blankId) {
+      if (event.key !== `Enter`) return;
+      event.preventDefault();
+      gradeSingleBlank(formatId, blankId, true);
+      renderNavigation();
+      renderKpisAndSummary();
+      updateBannerState(formatId);
+      refreshSingleBlankDom(formatId, blankId);
+      persistState();
+
+      /* Focus next blank input in the current format */
+      const inputs = Array.from(document.querySelectorAll(`#ledger-canvas .drill-input`));
+      const curIdx = inputs.findIndex(function (el) { return el.dataset.blank === blankId; });
+      if (curIdx >= 0 && curIdx + 1 < inputs.length) {
+        inputs[curIdx + 1].focus();
+      }
+    }
+
+    function refreshSingleBlankDom(formatId, blankId) {
+      const inp = document.getElementById(`inp-${formatId}-${blankId}`);
+      if (!inp) return;
+      const field = inp.closest(`.blank-field`);
+      const blank = findBlankDef(formatId, blankId);
+      if (!field || !blank) return;
+      const wrapper = document.createElement(`div`);
+      wrapper.innerHTML = renderBlankHtml(formatId, blank, ``);
+      const newField = wrapper.firstElementChild;
+      if (newField) field.replaceWith(newField);
+    }
+
+    function toggleHint(formatId, blankId) {
+      if (!appState.hintsOpen[formatId]) appState.hintsOpen[formatId] = {};
+      appState.hintsOpen[formatId][blankId] = !appState.hintsOpen[formatId][blankId];
+      refreshSingleBlankDom(formatId, blankId);
+      persistState();
+    }
+
+    function revealSingleBlank(formatId, blankId) {
+      const blank = findBlankDef(formatId, blankId);
+      if (!blank) return;
+      if (!appState.answers[formatId]) appState.answers[formatId] = {};
+      if (!appState.statuses[formatId]) appState.statuses[formatId] = {};
+      appState.answers[formatId][blankId] = blank.answer;
+      appState.statuses[formatId][blankId] = `revealed`;
+      renderAll();
+      persistState();
+    }
+
+    function checkCurrentFormat() {
+      const fmt = FORMATS.find(function (f) { return f.id === appState.activeFormatId; });
+      if (!fmt) return;
+      const blanks = getFormatBlanks(fmt, appState.difficulty);
+      for (let i = 0; i < blanks.length; i++) {
+        gradeSingleBlank(fmt.id, blanks[i].id, true);
+      }
+      renderAll();
+      persistState();
+    }
+
+    function revealCurrentFormat() {
+      const fmt = FORMATS.find(function (f) { return f.id === appState.activeFormatId; });
+      if (!fmt) return;
+      const blanks = getFormatBlanks(fmt, appState.difficulty);
+      if (!appState.answers[fmt.id]) appState.answers[fmt.id] = {};
+      if (!appState.statuses[fmt.id]) appState.statuses[fmt.id] = {};
+      for (let i = 0; i < blanks.length; i++) {
+        const b = blanks[i];
+        if (appState.statuses[fmt.id][b.id] !== `correct`) {
+          appState.answers[fmt.id][b.id] = b.answer;
+          appState.statuses[fmt.id][b.id] = `revealed`;
+        }
+      }
+      renderAll();
+      persistState();
+    }
+
+    function disarmResetButtons() {
+      const b1 = document.getElementById(`btn-reset-format`);
+      const b2 = document.getElementById(`btn-reset-all`);
+      if (b1) {
+        b1.dataset.armed = `false`;
+        b1.textContent = `Reset Format`;
+      }
+      if (b2) {
+        b2.dataset.armed = `false`;
+        b2.textContent = `Reset Semua Kemajuan`;
+      }
+    }
+
+    function resetCurrentFormat(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik sekali lagi untuk sahkan`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Format`;
+      delete appState.answers[appState.activeFormatId];
+      delete appState.statuses[appState.activeFormatId];
+      delete appState.hintsOpen[appState.activeFormatId];
+      renderAll();
+      persistState();
+    }
+
+    function resetAllProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik sekali lagi untuk sahkan`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Semua Kemajuan`;
+      appState.answers = {};
+      appState.statuses = {};
+      appState.hintsOpen = {};
+      renderAll();
+      persistState();
+    }
+
+    function exportMasteryCsv() {
+      const lines = [`Bab,Format,Betul,Jumlah,Peratus (%)`];
+      for (let i = 0; i < FORMATS.length; i++) {
+        const f = FORMATS[i];
+        const ch = CHAPTERS.find(function (c) { return c.id === f.chapterId; });
+        const s = getFormatStats(f.id);
+        lines.push(`"${ch ? ch.title : f.chapterId}","${f.title}",${s.correct},${s.total},${s.pct}`);
+      }
+      const overall = getOverallStats();
+      lines.push(`"KESELURUHAN","Semua Format (${appState.difficulty})",${overall.correct},${overall.total},${overall.pct}`);
+      const csvContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `penguasaan-stpm-perakaunan-sem2.csv`
+        });
+      }
+    }
+
+    /* ================= INIT ================= */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeFormatId) appState.activeFormatId = saved.activeFormatId;
+            if (saved.difficulty === `tahap1` || saved.difficulty === `tahap2`) appState.difficulty = saved.difficulty;
+            if (typeof saved.autoCheck === `boolean`) appState.autoCheck = saved.autoCheck;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (saved.statuses && typeof saved.statuses === `object`) appState.statuses = saved.statuses;
+            if (saved.hintsOpen && typeof saved.hintsOpen === `object`) appState.hintsOpen = saved.hintsOpen;
+          }
+        } catch (err) {
+          /* Start with default state */
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
